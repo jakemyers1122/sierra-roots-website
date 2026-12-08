@@ -1,0 +1,3046 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sierra Roots Woodworks | Custom Architectural Cabinetry in Reno, NV</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sierra: {
+              black: '#111111',
+              charcoal: '#1C1C1C',
+              stone: '#F4F4F2',
+              border: '#E5E5E0',
+              red: '#C8102E',
+              redDark: '#A00C24',
+              muted: '#5A5A55'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle architectural grid pattern & wood grain textures */
+    .arch-grid {
+      background-image: linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .arch-grid-dark {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-sierra-black font-sans antialiased selection:bg-sierra-red selection:text-white flex flex-col min-h-screen">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sierra-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo (Left) -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <!-- Custom Sierra Roots Mountain & Roots Brand Emblem (or Uploaded Official Logo) -->
+          <div id="headerLogoContainer" class="w-12 h-12 bg-sierra-black rounded-xl flex items-center justify-center shrink-0 group-hover:bg-sierra-charcoal transition-colors relative overflow-hidden border border-sierra-border shadow-sm">
+            <img id="headerCustomLogoImg" src="" alt="Sierra Roots Woodworks Logo" class="hidden w-full h-full object-contain p-1 bg-white" />
+            <svg id="headerDefaultLogoSvg" viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer Architectural Frame -->
+              <rect x="4" y="4" width="56" height="56" rx="6" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.22"/>
+              <!-- Twin Sierra Nevada Mountain Peaks -->
+              <path d="M10 38L24 14L33 29L40 19L54 38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Snow Ridge Detail -->
+              <path d="M24 14L27.5 23.5L21.5 26.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Crimson Horizon / Timberline Bar -->
+              <line x1="10" y1="41" x2="54" y2="41" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Stylized Wood Roots Extending Below Horizon -->
+              <path d="M32 41V48M32 45L22 52M32 45L42 52M27 48.5L25 54M37 48.5L39 54" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-extrabold text-lg sm:text-xl tracking-tight text-sierra-black leading-none uppercase">
+              Sierra Roots
+            </span>
+            <span class="block text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-sierra-muted uppercase mt-1">
+              Woodworks &bull; Reno, NV
+            </span>
+          </div>
+        </button>
+
+        <!-- Center Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">
+            Home
+          </button>
+          <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">
+            Portfolio
+          </button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">
+            About &amp; Scope
+          </button>
+          <button data-nav="quote" onclick="navigateTo('quote')" class="nav-link px-3.5 py-2 rounded-md text-sm font-medium transition-colors">
+            Request a Quote
+          </button>
+        </nav>
+
+        <!-- Right Primary CTA & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('quote')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-sierra-red hover:bg-sierra-redDark text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all">
+            Request a Quote
+          </button>
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg border border-sierra-border text-sierra-black hover:bg-sierra-stone focus:outline-none">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-sierra-border px-4 pt-2 pb-5 space-y-1 shadow-lg">
+      <button data-nav="home" onclick="navigateTo('home')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">
+        Home
+      </button>
+      <button data-nav="portfolio" onclick="navigateTo('portfolio')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">
+        Portfolio / Gallery
+      </button>
+      <button data-nav="about" onclick="navigateTo('about')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">
+        About &amp; Scope
+      </button>
+      <button data-nav="quote" onclick="navigateTo('quote')" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">
+        Request a Quote
+      </button>
+      <div class="pt-2">
+        <button onclick="navigateTo('quote')" class="w-full py-3 rounded-lg bg-sierra-red text-white text-xs font-bold uppercase tracking-wider text-center">
+          Start Project Estimate
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow">
+
+    <!-- ========================================================== -->
+    <!-- PAGE 1: HOME                                               -->
+    <!-- ========================================================== -->
+    <section id="view-home" class="page-view fade-in">
+      
+      <!-- Hero Section -->
+      <div class="relative bg-sierra-black text-white overflow-hidden">
+        <!-- Architectural Elevation SVG & Grid Backdrop -->
+        <div class="absolute inset-0 arch-grid-dark opacity-70"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-sierra-black via-sierra-black/95 to-sierra-charcoal/80"></div>
+        
+        <!-- Decorative Architectural Elevation Line Drawing on Right -->
+        <div class="hidden xl:block absolute right-0 top-0 bottom-0 w-1/2 opacity-20 pointer-events-none">
+          <svg viewBox="0 0 600 560" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Upper Cabinet Elevation -->
+            <rect x="60" y="60" width="480" height="170" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="180" y1="60" x2="180" y2="230" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="300" y1="60" x2="300" y2="230" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="420" y1="60" x2="420" y2="230" stroke="#FFFFFF" stroke-width="1.5"/>
+            <!-- Inset Shaker Door Details -->
+            <rect x="72" y="72" width="96" height="146" stroke="#FFFFFF" stroke-width="1"/>
+            <rect x="192" y="72" width="96" height="146" stroke="#FFFFFF" stroke-width="1"/>
+            <rect x="312" y="72" width="96" height="146" stroke="#FFFFFF" stroke-width="1"/>
+            <rect x="432" y="72" width="96" height="146" stroke="#FFFFFF" stroke-width="1"/>
+            <!-- Countertop Slab Line -->
+            <rect x="45" y="310" width="510" height="14" stroke="#C8102E" stroke-width="2"/>
+            <!-- Base Cabinets & Drawer Banks -->
+            <rect x="60" y="324" width="480" height="180" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="200" y1="324" x2="200" y2="504" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="400" y1="324" x2="400" y2="504" stroke="#FFFFFF" stroke-width="1.5"/>
+            <!-- 3-Drawer Stack Left -->
+            <line x1="60" y1="368" x2="200" y2="368" stroke="#FFFFFF" stroke-width="1"/>
+            <line x1="60" y1="436" x2="200" y2="436" stroke="#FFFFFF" stroke-width="1"/>
+            <!-- Dimension Callouts -->
+            <line x1="35" y1="60" x2="35" y2="504" stroke="#C8102E" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="14" y="280" fill="#FFFFFF" font-size="11" font-family="monospace" transform="rotate(-90 14,280)">96.0" AFF ELEVATION</text>
+          </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6">
+              <span class="w-2 h-2 rounded-full bg-sierra-red"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-200">
+                Reno &bull; Lake Tahoe &bull; Northern Nevada
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.1] text-white mb-6">
+              Custom Cabinetry &amp; Built-Ins Crafted in <span class="text-sierra-red">Reno, Nevada</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mb-10">
+              Custom residential cabinetry, built-ins, and commercial casework engineered for builders, architects, and discerning homeowners—delivered and installed with white-glove precision.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button onclick="navigateTo('quote')" class="px-7 py-4 rounded-lg bg-sierra-red hover:bg-sierra-redDark text-white font-bold text-sm uppercase tracking-wider shadow-lg transition-all text-center">
+                Request a Quote
+              </button>
+              <button onclick="navigateTo('portfolio')" class="px-7 py-4 rounded-lg bg-transparent hover:bg-white/10 text-white border border-white/30 font-bold text-sm uppercase tracking-wider transition-all text-center">
+                Explore Portfolio
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credentials Bar -->
+      <div class="bg-sierra-stone border-b border-sierra-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm font-semibold text-sierra-black">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-sm bg-sierra-red shrink-0"></span>
+              <span>NV Contractor License <strong class="font-bold">#0093386</strong> (Unlimited Bid Limit)</span>
+            </div>
+            <div class="flex items-center gap-3 md:justify-center">
+              <span class="w-2.5 h-2.5 rounded-sm bg-sierra-black shrink-0"></span>
+              <span>Full-Service Design, Supply &amp; Installation</span>
+            </div>
+            <div class="flex items-center gap-3 md:justify-end">
+              <span class="w-2.5 h-2.5 rounded-sm bg-sierra-red shrink-0"></span>
+              <span>Serving Reno, Sparks, Lake Tahoe &amp; Carson Valley</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Capabilities (3 Cards) -->
+      <div class="py-20 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red mb-2">Core Capabilities</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-sierra-black tracking-tight">
+                Engineered for Custom Homes &amp; Commercial Builds
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-sierra-muted max-w-md">
+              From frameless modern European elevations to classic beaded inset cabinetry, every cabinet box is built to exact architectural tolerances.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Capability 1 -->
+            <div class="group rounded-xl border border-sierra-border bg-white p-8 hover:border-sierra-black transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-lg bg-sierra-stone group-hover:bg-sierra-black group-hover:text-white text-sierra-black flex items-center justify-center mb-6 transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sierra-red">01 / Residential</span>
+                <h3 class="font-display font-bold text-xl text-sierra-black mt-2 mb-3">
+                  Custom Residential Cabinetry &amp; Built-Ins
+                </h3>
+                <p class="text-sm text-sierra-muted leading-relaxed mb-6">
+                  Tailored kitchens, concealed appliance panels, custom pantry systems, fireplace surrounds, entertainment walls, wet bars, and home office built-ins crafted around your floor plan.
+                </p>
+              </div>
+              <button onclick="navigateTo('portfolio', 'Kitchens')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sierra-black group-hover:text-sierra-red transition-colors">
+                View Kitchen &amp; Built-In Work
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Capability 2 -->
+            <div class="group rounded-xl border border-sierra-border bg-white p-8 hover:border-sierra-black transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-lg bg-sierra-stone group-hover:bg-sierra-black group-hover:text-white text-sierra-black flex items-center justify-center mb-6 transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sierra-red">02 / Vanities &amp; Utility</span>
+                <h3 class="font-display font-bold text-xl text-sierra-black mt-2 mb-3">
+                  Bath Vanities, Laundry &amp; Mudrooms
+                </h3>
+                <p class="text-sm text-sierra-muted leading-relaxed mb-6">
+                  Floating primary bath vanities, linen towers, custom mudroom lockers, bench seating, and high-efficiency laundry storage built for daily durability.
+                </p>
+              </div>
+              <button onclick="navigateTo('portfolio', 'Bath Vanities')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sierra-black group-hover:text-sierra-red transition-colors">
+                Explore Vanities &amp; Mudrooms
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Capability 3 -->
+            <div class="group rounded-xl border border-sierra-border bg-white p-8 hover:border-sierra-black transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-lg bg-sierra-stone group-hover:bg-sierra-black group-hover:text-white text-sierra-black flex items-center justify-center mb-6 transition-colors">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sierra-red">03 / Commercial</span>
+                <h3 class="font-display font-bold text-xl text-sierra-black mt-2 mb-3">
+                  Commercial &amp; Multi-Family Cabinetry
+                </h3>
+                <p class="text-sm text-sierra-muted leading-relaxed mb-6">
+                  Licensed with an Unlimited Bid Limit (#0093386) for hospitality, senior living communities, medical suites, and luxury multi-family developments.
+                </p>
+              </div>
+              <button onclick="navigateTo('portfolio', 'Commercial / Multi-Family')" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sierra-black group-hover:text-sierra-red transition-colors">
+                View Commercial Capabilities
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Process Timeline -->
+      <div class="py-20 bg-sierra-stone border-y border-sierra-border arch-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red mb-2">How We Build</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-sierra-black tracking-tight">
+              From Architectural Plans to White-Glove Install
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Step 1 -->
+            <div class="bg-white rounded-xl p-7 border border-sierra-border relative shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-sierra-black text-white font-display font-bold text-sm flex items-center justify-center mb-5">
+                01
+              </div>
+              <h3 class="font-display font-bold text-lg text-sierra-black mb-2">Blueprint Review &amp; Consultation</h3>
+              <p class="text-sm text-sierra-muted leading-relaxed">
+                We analyze architectural drawings, appliance schedules, and field measurements to establish an itemized, transparent cabinetry estimate.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white rounded-xl p-7 border border-sierra-border relative shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-sierra-black text-white font-display font-bold text-sm flex items-center justify-center mb-5">
+                02
+              </div>
+              <h3 class="font-display font-bold text-lg text-sierra-black mb-2">3D Rendering &amp; Finish Selection</h3>
+              <p class="text-sm text-sierra-muted leading-relaxed">
+                Review shop elevations, door profiles, interior organizers, and physical stain or paint sample boards before releasing production.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white rounded-xl p-7 border border-sierra-border relative shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-sierra-black text-white font-display font-bold text-sm flex items-center justify-center mb-5">
+                03
+              </div>
+              <h3 class="font-display font-bold text-lg text-sierra-black mb-2">Reno Shop Assembly</h3>
+              <p class="text-sm text-sierra-muted leading-relaxed">
+                Cabinet boxes, dovetail drawers, and hand-finished fronts are crafted and quality-inspected at our 575 Reactor Way facility.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-white rounded-xl p-7 border border-sierra-border relative shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-sierra-red text-white font-display font-bold text-sm flex items-center justify-center mb-5">
+                04
+              </div>
+              <h3 class="font-display font-bold text-lg text-sierra-black mb-2">Precision Field Installation</h3>
+              <p class="text-sm text-sierra-muted leading-relaxed">
+                Our licensed Nevada installation crew delivers, scribes, levels, and installs cabinetry and hardware ready for countertop templating.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20">
+        <div class="rounded-2xl bg-sierra-black text-white p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative overflow-hidden">
+          <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-sierra-red/10 skew-x-12 translate-x-16 pointer-events-none"></div>
+          <div class="max-w-2xl relative z-10">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red block mb-2">Start Your Project</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+              Have Architectural Plans or a Remodel Scope Ready?
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300">
+              Send us your room dimensions, plans, or schedule for a comprehensive cabinetry quote from our Reno estimating team.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 relative z-10 shrink-0 w-full sm:w-auto">
+            <button onclick="navigateTo('quote')" class="px-7 py-4 rounded-lg bg-sierra-red hover:bg-sierra-redDark text-white font-bold text-xs uppercase tracking-wider text-center transition-colors">
+              Request a Quote
+            </button>
+            <a href="tel:7753563745" class="px-7 py-4 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider text-center transition-colors">
+              Call (775) 356-3745
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 2: PORTFOLIO / GALLERY                                -->
+    <!-- ========================================================== -->
+    <section id="view-portfolio" class="page-view hidden fade-in">
+      <!-- Page Header -->
+      <div class="bg-sierra-stone border-b border-sierra-border py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red mb-2">Completed Installations</p>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-sierra-black tracking-tight mb-4">
+              Custom Cabinetry &amp; Built-Ins Portfolio
+            </h1>
+            <p class="text-base text-sierra-muted max-w-2xl">
+              Explore custom residential kitchens, primary bath vanities, custom built-ins, and commercial cabinetry across Reno, Sparks, and Lake Tahoe. Click any project for full material and hardware specifications.
+            </p>
+          </div>
+          <div id="portfolioAdminQuickBtn" class="hidden shrink-0">
+            <button onclick="navigateTo('admin')" class="px-5 py-3 rounded-lg bg-sierra-black hover:bg-sierra-red text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm">
+              + Add / Manage Projects
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Bar & Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div id="portfolioFilters" class="flex flex-wrap items-center gap-2"></div>
+          <span id="portfolioCountLabel" class="text-xs font-bold uppercase tracking-wider text-sierra-muted"></span>
+        </div>
+
+        <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 3: ABOUT & SCOPE                                      -->
+    <!-- ========================================================== -->
+    <section id="view-about" class="page-view hidden fade-in">
+      <!-- Page Header -->
+      <div class="bg-sierra-stone border-b border-sierra-border py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red mb-2">Reno Shop &amp; Trade Standards</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-sierra-black tracking-tight mb-4">
+            About Sierra Roots Woodworks
+          </h1>
+          <p class="text-base text-sierra-muted max-w-2xl">
+            Local Northern Nevada craftsmanship, custom fabrication standards, and clear trade coordination from shop build to final punch-list signoff.
+          </p>
+        </div>
+      </div>
+
+      <!-- Company Story & Facility -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block px-3 py-1 rounded bg-sierra-black text-white text-xs font-bold uppercase tracking-wider">
+              575 Reactor Way &bull; Reno, Nevada
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sierra-black tracking-tight">
+              Built in the Sierra for Mountain &amp; High-Desert Architecture
+            </h2>
+            <p class="text-sm sm:text-base text-sierra-muted leading-relaxed">
+              Sierra Roots Woodworks operates out of our dedicated manufacturing and assembly facility at <strong>575 Reactor Way in Reno, Nevada</strong>. We partner directly with custom home builders, architects, interior designers, and homeowners throughout Reno, Sparks, Lake Tahoe, and the Carson Valley.
+            </p>
+            <p class="text-sm sm:text-base text-sierra-muted leading-relaxed">
+              Unlike imported flat-pack distributors, our cabinetry is custom-built to exact architectural tolerances and engineered to withstand the low-humidity climate swings of the Sierra Nevada. Holding <strong>Nevada State Contractors Board License #0093386 with an Unlimited Bid Limit</strong>, our team manages both custom residential residences and large-scale commercial cabinetry packages.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-4 rounded-xl bg-sierra-stone border border-sierra-border">
+                <p class="font-display font-extrabold text-2xl text-sierra-black">#0093386</p>
+                <p class="text-xs text-sierra-muted mt-1">NV License (Unlimited)</p>
+              </div>
+              <div class="p-4 rounded-xl bg-sierra-stone border border-sierra-border">
+                <p class="font-display font-extrabold text-2xl text-sierra-black">Reno Shop</p>
+                <p class="text-xs text-sierra-muted mt-1">575 Reactor Way Facility</p>
+              </div>
+              <div class="p-4 rounded-xl bg-sierra-stone border border-sierra-border col-span-2 sm:col-span-1">
+                <p class="font-display font-extrabold text-2xl text-sierra-red">Reno / Tahoe</p>
+                <p class="text-xs text-sierra-muted mt-1">Direct Field Crews</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility Architectural Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-sierra-black text-white p-8 border border-sierra-charcoal shadow-xl arch-grid-dark">
+              <div class="flex items-center justify-between border-b border-white/15 pb-5 mb-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img id="aboutCustomLogoImg" src="" alt="Sierra Roots Woodworks Logo" class="hidden w-full h-full object-contain p-1 bg-white" />
+                    <svg id="aboutDefaultLogoSvg" viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10 38L24 14L33 29L40 19L54 38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="10" y1="41" x2="54" y2="41" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M32 41V48M32 45L22 52M32 45L42 52M27 48.5L25 54M37 48.5L39 54" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs uppercase tracking-widest text-sierra-red font-bold">Sierra Roots Woodworks</p>
+                    <h3 class="font-display font-bold text-xl mt-0.5">Reno Shop &amp; Showroom</h3>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white font-mono text-xs shrink-0">
+                  NV
+                </div>
+              </div>
+              <ul class="space-y-4 text-sm text-gray-300">
+                <li class="flex items-start gap-3">
+                  <span class="text-sierra-red font-bold">&bull;</span>
+                  <span><strong class="text-white">Address:</strong> 575 Reactor Way, Reno, NV 89502</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-sierra-red font-bold">&bull;</span>
+                  <span><strong class="text-white">Direct Phone:</strong> (775) 356-3745</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-sierra-red font-bold">&bull;</span>
+                  <span><strong class="text-white">Consultations:</strong> By appointment for plan reviews, finish sample sign-offs, and builder walk-throughs.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-sierra-red font-bold">&bull;</span>
+                  <span><strong class="text-white">Service Territory:</strong> Reno, Sparks, Incline Village, Truckee/Tahoe Basin, Carson City &amp; Minden/Gardnerville.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scope of Work & Trade Coordination Matrix -->
+      <div class="bg-sierra-stone border-t border-sierra-border py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red mb-2">Clear Expectations</p>
+            <h2 class="font-display font-bold text-3xl text-sierra-black tracking-tight">
+              Project Scope, Trade Coordination &amp; Milestones
+            </h2>
+            <p class="text-sm sm:text-base text-sierra-muted mt-3">
+              We believe transparent project boundaries prevent jobsite delays. Here is how our cabinetry scope integrates with your general contractor and specialty trades.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Included in Sierra Roots Scope -->
+            <div class="bg-white rounded-xl p-7 border-t-4 border-t-sierra-black border-x border-b border-sierra-border shadow-sm">
+              <h3 class="font-display font-bold text-lg text-sierra-black mb-4">
+                Included in Our Cabinetry Scope
+              </h3>
+              <ul class="space-y-3 text-sm text-sierra-muted">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-black font-bold">&#10003;</span>
+                  <span>Shop drawings, elevation layouts &amp; field laser verification</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-black font-bold">&#10003;</span>
+                  <span>Custom cabinet fabrication, finishing &amp; shop assembly</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-black font-bold">&#10003;</span>
+                  <span>Blanket-wrapped delivery to jobsite</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-black font-bold">&#10003;</span>
+                  <span>Laser-leveled cabinet installation, scribing &amp; crown/toe-kick trim</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-black font-bold">&#10003;</span>
+                  <span>Installation of client-supplied decorative pulls &amp; knobs</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Trade Exclusions (Coordinated with GC) -->
+            <div class="bg-white rounded-xl p-7 border-t-4 border-t-sierra-red border-x border-b border-sierra-border shadow-sm">
+              <h3 class="font-display font-bold text-lg text-sierra-black mb-4">
+                Coordinated With Other Trades
+              </h3>
+              <p class="text-xs text-sierra-muted mb-4">
+                To keep licensing and warranties distinct, the following items are performed by your General Contractor or respective specialty trades:
+              </p>
+              <ul class="space-y-3 text-sm text-sierra-muted">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-red font-bold">&times;</span>
+                  <span>Electrical rough-in, under-cabinet LED drivers &amp; outlet cut-in connections</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-red font-bold">&times;</span>
+                  <span>Plumbing supply lines, drain rough-ins &amp; sink/faucet hookups</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-red font-bold">&times;</span>
+                  <span>Stone/quartz countertop fabrication &amp; installation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-sierra-red font-bold">&times;</span>
+                  <span>Appliance unboxing, placement &amp; mechanical hookups (we install custom wood panels onto integrated appliances)</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Standard Payment & Production Schedule -->
+            <div class="bg-white rounded-xl p-7 border-t-4 border-t-sierra-charcoal border-x border-b border-sierra-border shadow-sm">
+              <h3 class="font-display font-bold text-lg text-sierra-black mb-4">
+                Contract &amp; Production Milestones
+              </h3>
+              <div class="space-y-5">
+                <div class="p-4 rounded-lg bg-sierra-stone border border-sierra-border">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sierra-black">Milestone 01</span>
+                    <span class="text-sm font-extrabold text-sierra-red">70% Deposit</span>
+                  </div>
+                  <p class="text-xs text-sierra-muted leading-relaxed">
+                    Due upon contract signing and elevation sign-off to lock shop scheduling and release raw hardwood, sheet goods, and hardware orders.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-lg bg-sierra-stone border border-sierra-border">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sierra-black">Milestone 02</span>
+                    <span class="text-sm font-extrabold text-sierra-black">30% Final Balance</span>
+                  </div>
+                  <p class="text-xs text-sierra-muted leading-relaxed">
+                    Due upon completion of cabinetry installation at the jobsite, immediately preparing the space for countertop templating.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 5: REQUEST A QUOTE (CONTACT)                          -->
+    <!-- ========================================================== -->
+    <section id="view-quote" class="page-view hidden fade-in">
+      <!-- Page Header -->
+      <div class="bg-sierra-stone border-b border-sierra-border py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red mb-2">Estimating &amp; Inquiries</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-sierra-black tracking-tight mb-4">
+            Request a Custom Cabinetry Quote
+          </h1>
+          <p class="text-base text-sierra-muted max-w-2xl">
+            Share your project details, room scope, and preferred finishes below. Our Reno estimating team reviews all inquiries within one business day.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left: Interactive Multi-Field Quote Inquiry Form -->
+          <div class="lg:col-span-7">
+            <div id="quoteFormContainer" class="bg-white rounded-2xl border border-sierra-border p-6 sm:p-10 shadow-sm">
+              <form id="quoteForm" onsubmit="handleQuoteSubmit(event)" class="space-y-6">
+                
+                <!-- Client Role Selector -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2.5">
+                    Your Role on This Project *
+                  </label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientRole" value="Homeowner" checked class="peer sr-only" />
+                      <div class="px-3 py-2.5 rounded-lg border border-sierra-border text-xs font-semibold text-center text-sierra-muted peer-checked:bg-sierra-black peer-checked:text-white peer-checked:border-sierra-black transition-all">
+                        Homeowner
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientRole" value="General Contractor / Builder" class="peer sr-only" />
+                      <div class="px-3 py-2.5 rounded-lg border border-sierra-border text-xs font-semibold text-center text-sierra-muted peer-checked:bg-sierra-black peer-checked:text-white peer-checked:border-sierra-black transition-all">
+                        Builder / GC
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientRole" value="Architect / Designer" class="peer sr-only" />
+                      <div class="px-3 py-2.5 rounded-lg border border-sierra-border text-xs font-semibold text-center text-sierra-muted peer-checked:bg-sierra-black peer-checked:text-white peer-checked:border-sierra-black transition-all">
+                        Designer
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="clientRole" value="Commercial Developer" class="peer sr-only" />
+                      <div class="px-3 py-2.5 rounded-lg border border-sierra-border text-xs font-semibold text-center text-sierra-muted peer-checked:bg-sierra-black peer-checked:text-white peer-checked:border-sierra-black transition-all">
+                        Commercial
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Contact Info Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                      Full Name *
+                    </label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="e.g., Jordan Vance"
+                      class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                  </div>
+                  <div>
+                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                      Email Address *
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="name@company.com"
+                      class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                  </div>
+                  <div>
+                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                      Phone Number *
+                    </label>
+                    <input type="tel" id="phone" name="phone" required placeholder="(775) 555-0199"
+                      class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                  </div>
+                  <div>
+                    <label for="projectCity" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                      Project City / Community *
+                    </label>
+                    <input type="text" id="projectCity" name="projectCity" required placeholder="e.g., Reno, Incline Village, Sparks"
+                      class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                  </div>
+                </div>
+
+                <!-- Project Type -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2.5">
+                    Project Type *
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="projectType" value="New Construction" checked class="peer sr-only" />
+                      <div class="px-4 py-3 rounded-lg border border-sierra-border text-xs font-semibold text-center text-sierra-muted peer-checked:bg-sierra-red peer-checked:text-white peer-checked:border-sierra-red transition-all">
+                        New Construction
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="projectType" value="Full Remodel" class="peer sr-only" />
+                      <div class="px-4 py-3 rounded-lg border border-sierra-border text-xs font-semibold text-center text-sierra-muted peer-checked:bg-sierra-red peer-checked:text-white peer-checked:border-sierra-red transition-all">
+                        Full Remodel
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="projectType" value="Commercial / Multi-Family" class="peer sr-only" />
+                      <div class="px-4 py-3 rounded-lg border border-sierra-border text-xs font-semibold text-center text-sierra-muted peer-checked:bg-sierra-red peer-checked:text-white peer-checked:border-sierra-red transition-all">
+                        Commercial / Multi-Family
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Room Scope Checkboxes -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2.5">
+                    Room Scope (Select all that apply)
+                  </label>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg border border-sierra-border hover:bg-sierra-stone cursor-pointer text-xs font-medium">
+                      <input type="checkbox" name="rooms" value="Kitchen" checked class="accent-sierra-red w-4 h-4" />
+                      <span>Kitchen</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg border border-sierra-border hover:bg-sierra-stone cursor-pointer text-xs font-medium">
+                      <input type="checkbox" name="rooms" value="Primary Bath" class="accent-sierra-red w-4 h-4" />
+                      <span>Primary Bath</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg border border-sierra-border hover:bg-sierra-stone cursor-pointer text-xs font-medium">
+                      <input type="checkbox" name="rooms" value="Guest Baths" class="accent-sierra-red w-4 h-4" />
+                      <span>Guest Baths</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg border border-sierra-border hover:bg-sierra-stone cursor-pointer text-xs font-medium">
+                      <input type="checkbox" name="rooms" value="Laundry / Mudroom" class="accent-sierra-red w-4 h-4" />
+                      <span>Laundry / Mudroom</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg border border-sierra-border hover:bg-sierra-stone cursor-pointer text-xs font-medium">
+                      <input type="checkbox" name="rooms" value="Office / Built-Ins" class="accent-sierra-red w-4 h-4" />
+                      <span>Office / Built-Ins</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-lg border border-sierra-border hover:bg-sierra-stone cursor-pointer text-xs font-medium">
+                      <input type="checkbox" name="rooms" value="Commercial Cabinetry" class="accent-sierra-red w-4 h-4" />
+                      <span>Commercial Cabinetry</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Preferred Finish & Estimated Timeline -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="preferredFinish" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                      Preferred Finish / Style
+                    </label>
+                    <select id="preferredFinish" name="preferredFinish"
+                      class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm bg-white focus:outline-none focus:border-sierra-black">
+                      <option value="Undecided / Need Consultation">Undecided / Need Consultation</option>
+                      <option value="Benjamin Moore White Dove (OC-17)">Benjamin Moore White Dove (OC-17)</option>
+                      <option value="Benjamin Moore Swiss Coffee (OC-45)">Benjamin Moore Swiss Coffee (OC-45)</option>
+                      <option value="Sherwin-Williams Accessible Beige (SW 7036)">Sherwin-Williams Accessible Beige (SW 7036)</option>
+                      <option value="Sherwin-Williams White Flour (SW 7102)">Sherwin-Williams White Flour (SW 7102)</option>
+                      <option value="Iron Ore Accent (SW 7069)">Iron Ore Accent (SW 7069)</option>
+                      <option value="Rift Sawn White Oak">Rift Sawn White Oak</option>
+                      <option value="Toffee Walnut">Toffee Walnut</option>
+                      <option value="Knotty / Clear Alder">Knotty / Clear Alder</option>
+                      <option value="American Cherry">American Cherry</option>
+                      <option value="Two-Tone Paint & Hardwood">Two-Tone Paint &amp; Hardwood</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="timeline" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                      Estimated Target Timeline
+                    </label>
+                    <select id="timeline" name="timeline"
+                      class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm bg-white focus:outline-none focus:border-sierra-black">
+                      <option value="Immediate / Ready for Plans">Immediate / Ready for Plans</option>
+                      <option value="1 - 3 Months">1 – 3 Months</option>
+                      <option value="3 - 6 Months">3 – 6 Months</option>
+                      <option value="Six+ Months (Planning Phase)">6+ Months (Planning Phase)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Project Notes & Blueprint Details -->
+                <div>
+                  <label for="projectNotes" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                    Project Notes, Dimensions &amp; Blueprint Details
+                  </label>
+                  <textarea id="projectNotes" name="projectNotes" rows="4" placeholder="Describe your cabinetry layout, ceiling height, island dimensions, or architectural plan status..."
+                    class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black"></textarea>
+                </div>
+
+                <button type="submit" id="quoteSubmitBtn" class="w-full py-4 rounded-lg bg-sierra-red hover:bg-sierra-redDark text-white font-bold text-xs uppercase tracking-widest shadow-md transition-all">
+                  Submit Quote Inquiry
+                </button>
+              </form>
+            </div>
+
+            <!-- Interactive Submission Confirmation State (Hidden until submit) -->
+            <div id="quoteConfirmation" class="hidden bg-white rounded-2xl border-2 border-sierra-black p-8 sm:p-10 shadow-md fade-in">
+              <div class="w-12 h-12 rounded-full bg-sierra-red text-white flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sierra-red">Inquiry Logged &amp; Dispatched</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-sierra-black mt-1 mb-3">
+                Thank You, <span id="confirmName">Client</span>.
+              </h2>
+              <p id="confirmDispatchSummary" class="text-sm text-sierra-muted leading-relaxed mb-6">
+                Your cabinetry specification request has been logged and forwarded to our Reno estimating desk. A project estimator will reach out to <strong id="confirmEmail" class="text-sierra-black"></strong> within one business day.
+              </p>
+
+              <div class="rounded-xl bg-sierra-stone p-5 border border-sierra-border space-y-2 text-xs mb-6">
+                <div class="flex justify-between py-1 border-b border-sierra-border">
+                  <span class="font-semibold text-sierra-muted">Role / Project Type:</span>
+                  <span id="confirmRoleType" class="font-bold text-sierra-black"></span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-sierra-border">
+                  <span class="font-semibold text-sierra-muted">Location:</span>
+                  <span id="confirmCity" class="font-bold text-sierra-black"></span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-sierra-border">
+                  <span class="font-semibold text-sierra-muted">Room Scope:</span>
+                  <span id="confirmRooms" class="font-bold text-sierra-black text-right"></span>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="font-semibold text-sierra-muted">Preferred Finish:</span>
+                  <span id="confirmFinish" class="font-bold text-sierra-black text-right"></span>
+                </div>
+              </div>
+
+              <!-- Optional Direct Email App Link (for attaching PDF blueprints or manual backup) -->
+              <div id="confirmMailtoBox" class="hidden mb-6 p-4 rounded-xl bg-sierra-stone/70 border border-sierra-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-sierra-muted">
+                  <strong id="confirmMailtoHeading" class="text-sierra-black block">Have architectural PDF plans to attach?</strong>
+                  <span id="confirmMailtoSubtext">Send a direct copy with attachments to our Reno estimating inbox.</span>
+                </div>
+                <a id="confirmMailtoLink" href="#" class="shrink-0 px-4 py-2.5 rounded-lg bg-sierra-black hover:bg-sierra-red text-white text-xs font-bold uppercase tracking-wider text-center transition-colors">
+                  Send via Email App &rarr;
+                </a>
+              </div>
+
+              <button onclick="resetQuoteForm()" class="px-6 py-3 rounded-lg bg-sierra-black hover:bg-sierra-charcoal text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                Submit Another Project Inquiry
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Shop & License Info Sidebar -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="rounded-2xl bg-sierra-black text-white p-8 shadow-lg">
+              <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img id="quoteCustomLogoImg" src="" alt="Sierra Roots Woodworks Logo" class="hidden w-full h-full object-contain p-1 bg-white" />
+                  <svg id="quoteDefaultLogoSvg" viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 38L24 14L33 29L40 19L54 38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="10" y1="41" x2="54" y2="41" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M32 41V48M32 45L22 52M32 45L42 52M27 48.5L25 54M37 48.5L39 54" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.2em] text-sierra-red">Direct Contact</p>
+                  <h2 class="font-display font-bold text-2xl text-white">
+                    Sierra Roots Woodworks
+                  </h2>
+                </div>
+              </div>
+
+              <div class="space-y-5 text-sm">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Shop &amp; Office Location</p>
+                  <p class="text-white font-medium">575 Reactor Way<br/>Reno, NV 89502</p>
+                </div>
+
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Estimating &amp; Shop Phone</p>
+                  <a href="tel:7753563745" class="text-lg font-display font-bold text-white hover:text-sierra-red transition-colors">
+                    (775) 356-3745
+                  </a>
+                </div>
+
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Contractor Licensing</p>
+                  <p class="text-white font-medium">
+                    Nevada State Contractors Board<br/>
+                    <span class="text-sierra-red font-bold">License #0093386</span> &bull; Unlimited Bid Limit
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Shop Hours</p>
+                  <p class="text-gray-200">Monday – Friday: 7:30 AM – 4:30 PM<br/><span class="text-xs text-gray-400">Showroom finish reviews by appointment</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stylized Location Map Card for 575 Reactor Way, Reno -->
+            <div class="rounded-2xl border border-sierra-border bg-sierra-stone overflow-hidden shadow-sm">
+              <div class="h-52 relative bg-[#EAEAE6] overflow-hidden">
+                <!-- Stylized Architectural Street Map SVG of Reno Airport / Reactor Way Corridor -->
+                <svg viewBox="0 0 400 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="220" fill="#EAEAE5"/>
+                  <!-- Grid / Industrial Blocks -->
+                  <rect x="20" y="20" width="110" height="70" rx="4" fill="#DFDFD9"/>
+                  <rect x="155" y="20" width="100" height="70" rx="4" fill="#DFDFD9"/>
+                  <rect x="280" y="20" width="100" height="180" rx="4" fill="#E2E4E8"/>
+                  <text x="330" y="115" fill="#8C919A" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle" transform="rotate(-90 330,115)">RENO-TAHOE INTL</text>
+                  <!-- Roads -->
+                  <line x1="0" y1="105" x2="270" y2="105" stroke="#FFFFFF" stroke-width="10"/>
+                  <line x1="142" y1="0" x2="142" y2="220" stroke="#FFFFFF" stroke-width="8"/>
+                  <line x1="0" y1="175" x2="270" y2="175" stroke="#FFFFFF" stroke-width="8"/>
+                  <!-- Road Labels -->
+                  <text x="72" y="108" fill="#6E6E68" font-size="8" font-family="sans-serif" font-weight="bold">REACTOR WAY</text>
+                  <text x="145" y="55" fill="#6E6E68" font-size="8" font-family="sans-serif" font-weight="bold" transform="rotate(90 145,55)">MILL ST / US-395</text>
+                  <!-- Pin Marker at 575 Reactor Way -->
+                  <circle cx="195" cy="105" r="22" fill="#C8102E" fill-opacity="0.16"/>
+                  <circle cx="195" cy="105" r="8" fill="#C8102E" stroke="#FFFFFF" stroke-width="2.5"/>
+                  <!-- Callout Badge -->
+                  <rect x="115" y="124" width="160" height="32" rx="6" fill="#111111"/>
+                  <text x="195" y="143" fill="#FFFFFF" font-size="9.5" font-family="sans-serif" font-weight="bold" text-anchor="middle">575 REACTOR WAY, RENO</text>
+                </svg>
+              </div>
+              <div class="p-4 bg-white flex items-center justify-between text-xs">
+              <span class="font-semibold text-sierra-black">575 Reactor Way, Reno, NV</span>
+              <a href="https://maps.google.com/?q=575+Reactor+Way,+Reno,+NV+89502" target="_blank" rel="noopener noreferrer" class="font-bold text-sierra-red hover:underline">
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 6: ADMIN / BACKEND PORTFOLIO MANAGER                  -->
+    <!-- ========================================================== -->
+    <section id="view-admin" class="page-view hidden fade-in">
+      <!-- Admin Header -->
+      <div class="bg-sierra-black text-white border-b border-sierra-charcoal py-10 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold uppercase tracking-widest text-sierra-red mb-2">
+              <span class="w-2 h-2 rounded-full bg-sierra-red animate-pulse"></span>
+              Backend Studio CMS
+            </div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+              Sierra Roots Portfolio &amp; Lead Manager
+            </h1>
+          </div>
+          <div id="adminHeaderControls" class="hidden flex items-center gap-3">
+            <button onclick="navigateTo('portfolio')" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              View Live Portfolio
+            </button>
+            <button onclick="lockAdminPortal()" class="px-4 py-2.5 rounded-lg bg-sierra-red hover:bg-sierra-redDark text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              Lock Portal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Passcode / Owner Gate -->
+      <div id="adminAuthGate" class="max-w-md mx-auto px-4 py-16 sm:py-24">
+        <div class="bg-white rounded-2xl border border-sierra-border p-8 shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-sierra-black text-white flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h2 class="font-display font-bold text-2xl text-sierra-black mb-2">Owner &amp; Staff Access</h2>
+          <p class="text-sm text-sierra-muted mb-6">
+            Enter your studio passcode to upload new jobsite photography, update project specs, or review incoming quote requests.
+          </p>
+
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <div>
+              <label for="adminPasscodeInput" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                Studio Passcode
+              </label>
+              <input type="password" id="adminPasscodeInput" placeholder="Enter passcode (Default: 0093386)"
+                class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+              <p id="adminLoginError" class="hidden text-xs font-semibold text-sierra-red mt-2">
+                Incorrect passcode. Try license number 0093386 or use One-Click Owner Sign-In below.
+              </p>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-lg bg-sierra-black hover:bg-sierra-charcoal text-white font-bold text-xs uppercase tracking-wider transition-colors">
+              Unlock Portfolio Manager
+            </button>
+          </form>
+
+          <div class="mt-5 pt-5 border-t border-sierra-border text-center">
+            <button type="button" onclick="unlockAdminPortal()" class="text-xs font-bold text-sierra-red hover:underline">
+              Quick Owner Access (Jacob Myers &bull; Reno Shop) &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminDashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <!-- Admin Status Toast -->
+        <div id="adminToast" class="hidden mb-6 px-5 py-3.5 rounded-xl bg-sierra-black text-white text-xs font-semibold flex items-center justify-between shadow-md">
+          <span id="adminToastMsg">Saved successfully.</span>
+          <button onclick="document.getElementById('adminToast').classList.add('hidden')" class="text-gray-400 hover:text-white ml-4">&times;</button>
+        </div>
+
+        <!-- Admin Sub-Navigation Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sierra-border pb-4 mb-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="tabBtnProjects" onclick="switchAdminTab('projects')" class="px-5 py-2.5 rounded-lg bg-sierra-black text-white text-xs font-bold uppercase tracking-wider transition-colors">
+              Portfolio Manager (<span id="adminProjectCount">0</span>)
+            </button>
+            <button id="tabBtnQuotes" onclick="switchAdminTab('quotes')" class="px-5 py-2.5 rounded-lg bg-sierra-stone text-sierra-muted hover:text-sierra-black text-xs font-bold uppercase tracking-wider transition-colors">
+              Quote Inquiries (<span id="adminQuoteCount">0</span>)
+            </button>
+            <button id="tabBtnBranding" onclick="switchAdminTab('branding')" class="px-5 py-2.5 rounded-lg bg-sierra-stone text-sierra-muted hover:text-sierra-black text-xs font-bold uppercase tracking-wider transition-colors">
+              Brand &amp; Logo
+            </button>
+          </div>
+          <div class="text-xs text-sierra-muted flex items-center gap-2">
+            <span id="cloudSyncIndicator" class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="cloudSyncText">Live Cloud Sync Active</span>
+          </div>
+        </div>
+
+        <!-- TAB 1: PORTFOLIO MANAGER (ADD / EDIT + LIST) -->
+        <div id="adminTabProjects" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left: Add / Edit Project Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-sierra-border p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span id="projectFormBadge" class="text-[11px] font-bold uppercase tracking-widest text-sierra-red">New Project</span>
+                <h2 id="projectFormHeading" class="font-display font-bold text-xl text-sierra-black">
+                  Add Project &amp; Photo
+                </h2>
+              </div>
+              <button type="button" id="cancelEditBtn" onclick="resetAdminProjectForm()" class="hidden text-xs font-bold text-sierra-muted hover:text-sierra-black underline">
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="adminProjectForm" onsubmit="handleSaveProject(event)" class="space-y-4">
+              <input type="hidden" id="editProjectId" value="" />
+
+              <!-- Photo Upload Dropzone & Preview -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                  Project Photo (Upload or Image URL)
+                </label>
+                
+                <div id="photoDropzone" onclick="document.getElementById('projectPhotoFile').click()"
+                  ondragover="event.preventDefault(); this.classList.add('border-sierra-red', 'bg-sierra-stone')"
+                  ondragleave="this.classList.remove('border-sierra-red', 'bg-sierra-stone')"
+                  ondrop="handlePhotoDrop(event)"
+                  class="cursor-pointer rounded-xl border-2 border-dashed border-sierra-border hover:border-sierra-black transition-all p-4 text-center bg-sierra-stone/50">
+                  
+                  <input type="file" id="projectPhotoFile" accept="image/*" class="hidden" onchange="handlePhotoFileSelect(event)" />
+                  
+                  <!-- Live Image Preview -->
+                  <div id="photoPreviewWrapper" class="hidden mb-3 relative rounded-lg overflow-hidden bg-sierra-charcoal h-44">
+                    <img id="photoPreviewImg" src="" alt="Project Preview" class="w-full h-full object-cover" />
+                    <button type="button" onclick="clearProjectPhoto(event)" class="absolute top-2 right-2 px-2.5 py-1 rounded bg-sierra-black/80 hover:bg-sierra-red text-white text-[10px] font-bold uppercase">
+                      Remove Photo
+                    </button>
+                  </div>
+
+                  <div id="photoUploadPrompt" class="py-4">
+                    <svg class="w-8 h-8 mx-auto text-sierra-muted mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <p class="text-xs font-bold text-sierra-black">Click to select photo or drag &amp; drop</p>
+                    <p class="text-[11px] text-sierra-muted mt-1">JPG, PNG, or WebP from phone or computer (auto-optimized)</p>
+                  </div>
+                </div>
+
+                <!-- Optional Direct Image URL -->
+                <div class="mt-2.5">
+                  <input type="url" id="projectImageUrl" oninput="handleImageUrlInput(this.value)" placeholder="Or paste direct image URL (https://...)"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-xs focus:outline-none focus:border-sierra-black" />
+                </div>
+              </div>
+
+              <!-- Title & Location -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="projTitle" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                    Project Title *
+                  </label>
+                  <input type="text" id="projTitle" required placeholder="e.g., Incline Lakefront Kitchen"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                </div>
+                <div>
+                  <label for="projLocation" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                    Location *
+                  </label>
+                  <input type="text" id="projLocation" required placeholder="e.g., Incline Village, NV"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                </div>
+              </div>
+
+              <!-- Category & Featured Toggle -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end">
+                <div>
+                  <label for="projCategory" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                    Category *
+                  </label>
+                  <select id="projCategory" required
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm bg-white focus:outline-none focus:border-sierra-black">
+                    <option value="Kitchens">Kitchens</option>
+                    <option value="Bath Vanities">Bath Vanities</option>
+                    <option value="Laundry & Mudrooms">Laundry &amp; Mudrooms</option>
+                    <option value="Built-Ins & Bars">Built-Ins &amp; Bars</option>
+                    <option value="Commercial / Multi-Family">Commercial / Multi-Family</option>
+                  </select>
+                </div>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-sierra-border bg-sierra-stone/60 cursor-pointer text-xs font-bold text-sierra-black">
+                  <input type="checkbox" id="projFeatured" class="accent-sierra-red w-4 h-4" />
+                  <span>Feature at Top of Gallery</span>
+                </label>
+              </div>
+
+              <!-- Door Style & Finish -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="projDoorStyle" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                    Door Construction / Style *
+                  </label>
+                  <input type="text" id="projDoorStyle" required placeholder="e.g., Full Overlay Slim Shaker"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                </div>
+                <div>
+                  <label for="projFinish" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                    Finish / Wood Species *
+                  </label>
+                  <input type="text" id="projFinish" required placeholder="e.g., Rift Sawn White Oak"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                </div>
+              </div>
+
+              <!-- Countertops & Hardware -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="projCountertops" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                    Countertop Pairing
+                  </label>
+                  <input type="text" id="projCountertops" placeholder="e.g., Honed Taj Mahal Quartzite"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                </div>
+                <div>
+                  <label for="projHardware" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                    Hardware &amp; Glides
+                  </label>
+                  <input type="text" id="projHardware" placeholder="e.g., Blum Soft-Close / Satin Brass"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div>
+                <label for="projDescription" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                  Project Summary *
+                </label>
+                <textarea id="projDescription" rows="3" required placeholder="Brief architectural overview of the cabinetry build..."
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black"></textarea>
+              </div>
+
+              <button type="submit" id="saveProjectSubmitBtn" class="w-full py-3.5 rounded-lg bg-sierra-red hover:bg-sierra-redDark text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors">
+                Publish to Live Portfolio
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Existing Portfolio Projects List -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-display font-bold text-xl text-sierra-black">Published Portfolio Projects</h2>
+                <p class="text-xs text-sierra-muted">Edit details, toggle featured priority, or remove older installations.</p>
+              </div>
+              <button type="button" onclick="seedDefaultProjectsIfEmpty(true)" class="px-3.5 py-2 rounded-lg border border-sierra-border hover:border-sierra-black text-[11px] font-bold uppercase tracking-wider text-sierra-muted hover:text-sierra-black transition-colors">
+                Restore Sample Projects
+              </button>
+            </div>
+            <div id="adminProjectsList" class="space-y-3.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: RECENT QUOTE INQUIRIES & EMAIL NOTIFICATION SETTINGS -->
+        <div id="adminTabQuotes" class="hidden space-y-8">
+          
+          <!-- Email Notification Settings Panel -->
+          <div class="bg-white rounded-2xl border border-sierra-border p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-sierra-border pb-5 mb-6">
+              <div>
+                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-sierra-red mb-1">
+                  <span>Automated Lead Routing</span>
+                </div>
+                <h2 class="font-display font-bold text-xl text-sierra-black">Email Notification Settings</h2>
+                <p class="text-xs text-sierra-muted mt-1">
+                  Configure your destination email address to automatically forward every incoming quote request upon submission.
+                </p>
+              </div>
+              <div id="emailConfigStatusBadge" class="self-start lg:self-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                Email Not Configured
+              </div>
+            </div>
+
+            <form onsubmit="handleSaveEmailSettings(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+              <div class="lg:col-span-4">
+                <label for="adminNotifyEmail" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                  Destination Email Address *
+                </label>
+                <input type="email" id="adminNotifyEmail" required placeholder="jacob@sierrarootswoodworks.com"
+                  class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+              </div>
+
+              <div class="lg:col-span-4">
+                <label for="adminEmailMethod" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-2">
+                  Email Delivery Method
+                </label>
+                <select id="adminEmailMethod" onchange="toggleWebhookUrlField()"
+                  class="w-full px-4 py-3 rounded-lg border border-sierra-border text-sm bg-white focus:outline-none focus:border-sierra-black">
+                  <option value="formsubmit">Silent Background Email (FormSubmit.co AJAX)</option>
+                  <option value="webhook">Custom Webhook URL (Zapier / Make / EmailJS)</option>
+                  <option value="mailto">Direct Email App Fallback (mailto:)</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-4 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                <button type="submit" class="w-full sm:w-auto flex-1 px-5 py-3 rounded-lg bg-sierra-black hover:bg-sierra-charcoal text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                  Save Settings
+                </button>
+                <button type="button" id="sendTestEmailBtn" onclick="handleSendTestEmail()" class="w-full sm:w-auto px-4 py-3 rounded-lg border border-sierra-border hover:border-sierra-black bg-sierra-stone text-sierra-black text-xs font-bold uppercase tracking-wider transition-colors">
+                  Send Test Email
+                </button>
+              </div>
+
+              <!-- Optional Webhook URL Override Row -->
+              <div id="customWebhookRow" class="hidden lg:col-span-12 pt-1">
+                <label for="adminCustomWebhookUrl" class="block text-xs font-bold uppercase tracking-wider text-sierra-black mb-1.5">
+                  Custom Webhook Endpoint URL (Zapier, Make, or Web3Forms)
+                </label>
+                <input type="url" id="adminCustomWebhookUrl" placeholder="https://hooks.zapier.com/hooks/catch/..."
+                  class="w-full px-4 py-2.5 rounded-lg border border-sierra-border text-sm focus:outline-none focus:border-sierra-black" />
+              </div>
+            </form>
+
+            <p class="text-[11px] text-sierra-muted mt-4 leading-relaxed">
+              <strong class="text-sierra-black">Note on First-Time FormSubmit Activation:</strong> When using Silent Background Email for the very first time, check your inbox (and spam folder) for a one-time confirmation link from FormSubmit.co to activate instant background forwarding.
+            </p>
+
+            <!-- Live Email Diagnostic Banner -->
+            <div id="emailDiagnosticBox" class="hidden mt-4 p-4 rounded-xl border text-xs leading-relaxed"></div>
+          </div>
+
+          <!-- Incoming Quote Inquiries Header & Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="font-display font-bold text-xl text-sierra-black">Incoming Quote Inquiries</h2>
+                <p class="text-xs text-sierra-muted">Project leads submitted through the website Request a Quote form, with live email delivery status.</p>
+              </div>
+            </div>
+            <div id="adminQuotesList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: BRAND & COMPANY LOGO UPLOADER -->
+        <div id="adminTabBranding" class="hidden max-w-2xl">
+          <div class="bg-white rounded-2xl border border-sierra-border p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="border-b border-sierra-border pb-4">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-sierra-red">Brand Identity</span>
+              <h2 class="font-display font-bold text-xl text-sierra-black mt-0.5">Sierra Roots Company Logo</h2>
+              <p class="text-xs text-sierra-muted mt-1">
+                Your site displays the custom Sierra Roots mountain-and-roots emblem by default. If you would like to replace it with your own PNG/SVG logo file, upload it below.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6 p-5 rounded-xl bg-sierra-stone border border-sierra-border">
+              <div class="w-24 h-24 rounded-2xl bg-sierra-black flex items-center justify-center shrink-0 overflow-hidden border border-sierra-border shadow-sm">
+                <img id="brandingPreviewImg" src="" alt="Brand Logo Preview" class="hidden w-full h-full object-contain p-2 bg-white" />
+                <svg id="brandingDefaultSvg" viewBox="0 0 64 64" class="w-16 h-16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="56" height="56" rx="6" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.22"/>
+                  <path d="M10 38L24 14L33 29L40 19L54 38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M24 14L27.5 23.5L21.5 26.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="10" y1="41" x2="54" y2="41" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M32 41V48M32 45L22 52M32 45L42 52M27 48.5L25 54M37 48.5L39 54" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="space-y-3 text-center sm:text-left">
+                <div>
+                  <h3 class="font-display font-bold text-base text-sierra-black">Active Website Emblem</h3>
+                  <p id="brandingLogoStatusText" class="text-xs text-sierra-muted">Using Custom Sierra Roots Mountain &amp; Roots Emblem</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <label class="cursor-pointer px-4 py-2.5 rounded-lg bg-sierra-black hover:bg-sierra-charcoal text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                    Upload Logo File
+                    <input type="file" accept="image/*" class="hidden" onchange="handleBrandLogoUpload(event)" />
+                  </label>
+                  <button type="button" onclick="resetBrandLogoToDefault()" class="px-4 py-2.5 rounded-lg border border-sierra-border hover:border-sierra-black bg-white text-sierra-black text-xs font-bold uppercase tracking-wider transition-colors">
+                    Use Default Emblem
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PROJECT SPECIFICATION MODAL ==================== -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-sierra-border fade-in my-8">
+      <!-- Modal Top Visual Header -->
+      <div id="modalVisualContainer" class="h-64 sm:h-80 bg-sierra-charcoal relative flex items-center justify-center overflow-hidden">
+        <!-- Photo or Architectural SVG Elevation injected by JS -->
+        <div id="modalSvgRender" class="w-full h-full flex items-center justify-center"></div>
+        <button onclick="closeProjectModal()" aria-label="Close Specification Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-sierra-black/80 hover:bg-sierra-red text-white flex items-center justify-center transition-colors z-10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+        <span id="modalCategoryTag" class="absolute bottom-4 left-6 px-3 py-1 rounded bg-sierra-red text-white text-[11px] font-bold uppercase tracking-wider z-10">
+          Kitchens
+        </span>
+      </div>
+
+      <!-- Modal Details Body -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h3 id="modalProjectTitle" class="font-display font-bold text-2xl text-sierra-black">
+            Project Title
+          </h3>
+          <span id="modalLocation" class="text-xs font-bold uppercase tracking-wider text-sierra-muted">
+            Incline Village, NV
+          </span>
+        </div>
+
+        <p id="modalDescription" class="text-sm text-sierra-muted leading-relaxed mb-6">
+          Project summary text.
+        </p>
+
+        <!-- Technical Spec Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-sierra-stone p-5 rounded-xl border border-sierra-border mb-6 text-xs">
+          <div>
+            <span class="block font-bold uppercase tracking-wider text-sierra-muted mb-0.5">Door Construction &amp; Profile</span>
+            <span id="modalDoorSpec" class="font-bold text-sierra-black text-sm">Full Overlay Slim Shaker</span>
+          </div>
+          <div>
+            <span class="block font-bold uppercase tracking-wider text-sierra-muted mb-0.5">Finish / Wood Species</span>
+            <span id="modalFinishSpec" class="font-bold text-sierra-black text-sm">Rift Sawn White Oak</span>
+          </div>
+          <div>
+            <span class="block font-bold uppercase tracking-wider text-sierra-muted mb-0.5">Countertop Pairing Notes</span>
+            <span id="modalCounterSpec" class="font-bold text-sierra-black text-sm">Honed Taj Mahal Quartzite</span>
+          </div>
+          <div>
+            <span class="block font-bold uppercase tracking-wider text-sierra-muted mb-0.5">Hardware &amp; Glides</span>
+            <span id="modalHardwareSpec" class="font-bold text-sierra-black text-sm">Brushed Brass Pulls / Blum Soft-Close</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button onclick="closeProjectModal()" class="w-full sm:w-auto px-5 py-3 rounded-lg border border-sierra-border text-xs font-bold uppercase tracking-wider text-sierra-black hover:bg-sierra-stone transition-colors">
+            Back to Portfolio
+          </button>
+          <button onclick="requestSimilarProject()" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-sierra-red hover:bg-sierra-redDark text-white text-xs font-bold uppercase tracking-wider transition-colors">
+            Request Quote for Similar Build &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-sierra-black text-white border-t border-sierra-charcoal mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-12 h-12 bg-white/10 border border-white/15 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
+              <img id="footerCustomLogoImg" src="" alt="Sierra Roots Woodworks Logo" class="hidden w-full h-full object-contain p-1 bg-white" />
+              <svg id="footerDefaultLogoSvg" viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="56" height="56" rx="6" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.22"/>
+                <path d="M10 38L24 14L33 29L40 19L54 38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 14L27.5 23.5L21.5 26.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="10" y1="41" x2="54" y2="41" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M32 41V48M32 45L22 52M32 45L42 52M27 48.5L25 54M37 48.5L39 54" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block font-display font-extrabold text-lg tracking-tight text-white uppercase leading-none">
+                Sierra Roots Woodworks
+              </span>
+              <span class="block text-[10px] font-semibold tracking-[0.2em] text-gray-400 uppercase mt-1">
+                Custom Cabinetry &amp; Built-Ins
+              </span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 max-w-md leading-relaxed mb-4">
+            Custom residential cabinetry, built-ins, and commercial casework supplier, manufacturer, and installer serving Reno, Sparks, Lake Tahoe, and Northern Nevada.
+          </p>
+          <p class="text-xs font-semibold text-gray-300">
+            NV State Contractors Board License <span class="text-sierra-red font-bold">#0093386</span> (Unlimited Bid Limit)
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-4">Navigation</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('home')" class="text-gray-300 hover:text-white transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('portfolio')" class="text-gray-300 hover:text-white transition-colors">Portfolio / Gallery</button></li>
+            <li><button onclick="navigateTo('about')" class="text-gray-300 hover:text-white transition-colors">About &amp; Trade Scope</button></li>
+            <li><button onclick="navigateTo('quote')" class="text-gray-300 hover:text-sierra-red font-semibold transition-colors">Request a Quote</button></li>
+          </ul>
+        </div>
+
+        <!-- Shop Details -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-4">Reno Facility</h3>
+          <ul class="space-y-2.5 text-sm text-gray-300">
+            <li>575 Reactor Way</li>
+            <li>Reno, NV 89502</li>
+            <li class="pt-1">
+              <a href="tel:7753563745" class="font-bold text-white hover:text-sierra-red transition-colors">
+                (775) 356-3745
+              </a>
+            </li>
+            <li class="text-xs text-gray-400 pt-1">Reno, Sparks &amp; Lake Tahoe</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>&copy; <span id="currentYear"></span> Sierra Roots Woodworks. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span>Reno &bull; Sparks &bull; Lake Tahoe &bull; Carson Valley</span>
+          <span class="text-gray-700">|</span>
+          <button onclick="navigateTo('admin')" class="text-gray-400 hover:text-white font-semibold transition-colors flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-sierra-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            Admin / Manage Portfolio
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Set current copyright year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // ==================== DEFAULT SEED PORTFOLIO DATA ====================
+    const defaultPortfolioProjects = [
+      {
+        id: 'incline-rift-oak',
+        title: 'Incline Village Rift Oak Kitchen',
+        category: 'Kitchens',
+        location: 'Incline Village, NV',
+        doorStyle: 'Full Overlay Flat-Panel Slab (Book-Matched)',
+        finish: 'Rift Sawn White Oak — Natural Matte Conversion Varnish',
+        countertops: 'Honed Taj Mahal Quartzite with 2.5" Mitered Island Edge',
+        hardware: 'Satin Brass Edge Pulls & Blum Legrabox Soft-Close Drawers',
+        description: 'A mountain-modern lakeside residence featuring floor-to-ceiling book-matched rift sawn white oak cabinetry, integrated panel-ready refrigeration, and a 12-foot waterfall island.',
+        imageUrl: '',
+        featured: true,
+        sortOrder: 1,
+        accentBg: '#26231F',
+        cabinetFill: '#C7A579',
+        cabinetStroke: '#8C6D46'
+      },
+      {
+        id: 'montreux-walnut-bar',
+        title: 'Montreux Toffee Walnut Wine Bar',
+        category: 'Built-Ins & Bars',
+        location: 'Montreux, Reno, NV',
+        doorStyle: 'Flush Inset Slim Shaker with Brass Mesh Upper Frames',
+        finish: 'Toffee Walnut Custom Stain + Iron Ore (SW 7069) Lower Base',
+        countertops: 'Leathered Absolute Black Granite',
+        hardware: 'Unlacquered Brass Knobs & Concealed LED Shelf Lighting',
+        description: 'Custom entertaining wet bar and climate-controlled wine storage alcove crafted in rich toffee walnut with integrated stemware racks and illuminated fluted glass uppers.',
+        imageUrl: '',
+        featured: true,
+        sortOrder: 2,
+        accentBg: '#1D1815',
+        cabinetFill: '#5C3B24',
+        cabinetStroke: '#382112'
+      },
+      {
+        id: 'valage-senior-living',
+        title: 'Valage Senior Living Casework',
+        category: 'Commercial / Multi-Family',
+        location: 'Carson Valley / Reno Corridor',
+        doorStyle: 'Commercial Full Overlay Shaker (High-Durability Laminate & Wood)',
+        finish: 'Sherwin-Williams Accessible Beige (SW 7036) & Warm Alder',
+        countertops: 'Simply White Quartz (3cm Eased Edge)',
+        hardware: 'ADA-Compliant Brushed Nickel Wire Pulls & Heavy-Duty Hinges',
+        description: 'Multi-unit residential kitchenettes, reception desk paneling, and bistro service cabinetry delivered under Nevada Unlimited Bid Limit License #0093386.',
+        imageUrl: '',
+        featured: false,
+        sortOrder: 3,
+        accentBg: '#232321',
+        cabinetFill: '#D1C7B8',
+        cabinetStroke: '#8F8577'
+      },
+      {
+        id: 'arrowcreek-white-dove-bath',
+        title: 'ArrowCreek White Dove Primary Bath',
+        category: 'Bath Vanities',
+        location: 'ArrowCreek, Reno, NV',
+        doorStyle: 'Beaded Inset Traditional Shaker',
+        finish: 'Benjamin Moore White Dove (OC-17) Satin Conversion Varnish',
+        countertops: 'Calacatta Gold Quartz with Under-Mount Porcelain Sinks',
+        hardware: 'Polished Nickel Knobs & Integrated Hair-Tool Drawer Organizers',
+        description: 'His-and-hers double vanity suite connected by a centered linen tower, built-in hamper pull-outs, and under-cabinet toe-kick night lighting.',
+        imageUrl: '',
+        featured: false,
+        sortOrder: 4,
+        accentBg: '#2A2A28',
+        cabinetFill: '#F3EFE6',
+        cabinetStroke: '#BEB8AA'
+      },
+      {
+        id: 'somersett-mudroom-laundry',
+        title: 'Somersett Mudroom & Laundry Suite',
+        category: 'Laundry & Mudrooms',
+        location: 'Somersett, Reno, NV',
+        doorStyle: 'Full Overlay Recessed Panel with Vertical Shiplap Backers',
+        finish: 'Sherwin-Williams Iron Ore (SW 7069) & Rift Oak Bench Seat',
+        countertops: 'White Flour Quartz Folding Counter',
+        hardware: 'Matte Black Cast Coat Hooks & Heavy-Duty Shoe Drawer Glides',
+        description: 'Four custom family locker bays with solid rift white oak seating benches, upper seasonal storage cubbies, and an adjoining laundry sorting station.',
+        imageUrl: '',
+        featured: false,
+        sortOrder: 5,
+        accentBg: '#1B1C1E',
+        cabinetFill: '#434341',
+        cabinetStroke: '#222220'
+      },
+      {
+        id: 'tahoe-donner-mountain-kitchen',
+        title: 'Tahoe Donner Mountain Modern Kitchen',
+        category: 'Kitchens',
+        location: 'Truckee / North Lake Tahoe',
+        doorStyle: 'Full Overlay Micro-Bevel Shaker',
+        finish: 'Benjamin Moore Swiss Coffee (OC-45) Perimeter + Toffee Walnut Island',
+        countertops: 'Honed Taj Mahal Quartzite',
+        hardware: 'Aged Bronze Architectural Pulls',
+        description: 'Two-tone alpine culinary kitchen balancing bright Swiss Coffee perimeter cabinetry with a warm Toffee Walnut prep island and custom wood range hood enclosure.',
+        imageUrl: '',
+        featured: false,
+        sortOrder: 6,
+        accentBg: '#24211D',
+        cabinetFill: '#EFECE3',
+        cabinetStroke: '#B5B0A3'
+      }
+    ];
+
+    const portfolioCategories = [
+      'All Projects',
+      'Kitchens',
+      'Bath Vanities',
+      'Laundry & Mudrooms',
+      'Built-Ins & Bars',
+      'Commercial / Multi-Family'
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let portfolioProjects = [...defaultPortfolioProjects];
+    let quoteInquiries = [];
+    let emailNotificationSettings = {
+      destinationEmail: '',
+      deliveryMethod: 'formsubmit',
+      customWebhookUrl: ''
+    };
+    let customBrandLogoDataUrl = '';
+    let activeCategory = 'All Projects';
+    let selectedModalProject = null;
+    let isAdminUnlocked = false;
+    let currentUploadedPhotoDataUrl = '';
+
+    // ==================== FIREBASE INITIALIZATION ====================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'sierra-roots-woodworks';
+
+    function updateSyncStatus(isOnline, text) {
+      const indicator = document.getElementById('cloudSyncIndicator');
+      const label = document.getElementById('cloudSyncText');
+      if (indicator) {
+        indicator.className = isOnline
+          ? 'inline-block w-2 h-2 rounded-full bg-emerald-500'
+          : 'inline-block w-2 h-2 rounded-full bg-amber-500';
+      }
+      if (label) label.textContent = text;
+    }
+
+    async function initFirebaseBackend() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateSyncStatus(false, 'Local Session Mode');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            updateSyncStatus(true, 'Live Cloud Sync Active');
+            subscribeToPortfolio();
+            subscribeToQuotes();
+            subscribeToEmailSettings();
+            subscribeToBrandLogo();
+          }
+        });
+      } catch (err) {
+        console.warn('Running in local session mode:', err);
+        updateSyncStatus(false, 'Local Session Mode');
+      }
+    }
+
+    function subscribeToPortfolio() {
+      if (!db || !currentUser) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'portfolio_projects');
+      onSnapshot(
+        colRef,
+        async (snapshot) => {
+          if (snapshot.empty) {
+            await seedDefaultProjectsIfEmpty(false);
+            return;
+          }
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          items.sort((a, b) => {
+            if (Boolean(b.featured) !== Boolean(a.featured)) {
+              return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+            }
+            return (a.sortOrder ?? 99) - (b.sortOrder ?? 99) || (b.createdAt || 0) - (a.createdAt || 0);
+          });
+          portfolioProjects = items;
+          renderAllViews();
+        },
+        (error) => {
+          console.error('Error listening to portfolio_projects:', error);
+        }
+      );
+    }
+
+    window.seedDefaultProjectsIfEmpty = async function(forceRestore = false) {
+      if (!db || !currentUser) {
+        portfolioProjects = [...defaultPortfolioProjects];
+        renderAllViews();
+        if (forceRestore) showAdminToast('Sample portfolio projects restored.');
+        return;
+      }
+      try {
+        for (const proj of defaultPortfolioProjects) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_projects', proj.id);
+          await setDoc(docRef, { ...proj, createdAt: Date.now() }, { merge: true });
+        }
+        if (forceRestore) showAdminToast('Default portfolio projects restored to cloud gallery.');
+      } catch (err) {
+        console.error('Error seeding portfolio projects:', err);
+      }
+    };
+
+    function subscribeToQuotes() {
+      if (!db || !currentUser) return;
+      const quotesCol = collection(db, 'artifacts', appId, 'public', 'data', 'quote_inquiries');
+      onSnapshot(
+        quotesCol,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          quoteInquiries = list;
+          renderAdminQuotesList();
+        },
+        (error) => {
+          console.error('Error listening to quote_inquiries:', error);
+        }
+      );
+    }
+
+    function subscribeToEmailSettings() {
+      if (!db || !currentUser) return;
+      const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'email_notifications');
+      onSnapshot(
+        settingsRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            emailNotificationSettings = {
+              destinationEmail: data.destinationEmail || '',
+              deliveryMethod: data.deliveryMethod || 'formsubmit',
+              customWebhookUrl: data.customWebhookUrl || ''
+            };
+          }
+          syncEmailSettingsUI();
+          renderAdminQuotesList();
+        },
+        (error) => {
+          console.error('Error listening to email_notifications settings:', error);
+        }
+      );
+    }
+
+    function subscribeToBrandLogo() {
+      if (!db || !currentUser) return;
+      const brandRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'brand_identity');
+      onSnapshot(
+        brandRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            customBrandLogoDataUrl = docSnap.data().logoDataUrl || '';
+          } else {
+            customBrandLogoDataUrl = '';
+          }
+          applyBrandLogoUI();
+        },
+        (error) => {
+          console.error('Error listening to brand_identity:', error);
+        }
+      );
+    }
+
+    function applyBrandLogoUI() {
+      const slots = [
+        { img: 'headerCustomLogoImg', svg: 'headerDefaultLogoSvg' },
+        { img: 'aboutCustomLogoImg', svg: 'aboutDefaultLogoSvg' },
+        { img: 'quoteCustomLogoImg', svg: 'quoteDefaultLogoSvg' },
+        { img: 'footerCustomLogoImg', svg: 'footerDefaultLogoSvg' },
+        { img: 'brandingPreviewImg', svg: 'brandingDefaultSvg' }
+      ];
+      slots.forEach(slot => {
+        const imgEl = document.getElementById(slot.img);
+        const svgEl = document.getElementById(slot.svg);
+        if (!imgEl || !svgEl) return;
+        if (customBrandLogoDataUrl) {
+          imgEl.src = customBrandLogoDataUrl;
+          imgEl.classList.remove('hidden');
+          svgEl.classList.add('hidden');
+        } else {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+          svgEl.classList.remove('hidden');
+        }
+      });
+      const statusText = document.getElementById('brandingLogoStatusText');
+      if (statusText) {
+        statusText.textContent = customBrandLogoDataUrl
+          ? 'Using Uploaded Official Sierra Roots Logo'
+          : 'Using Custom Sierra Roots Mountain & Roots Emblem';
+      }
+    }
+
+    window.handleBrandLogoUpload = function(event) {
+      const file = event.target.files?.[0];
+      if (!file || !file.type.startsWith('image/')) {
+        showAdminToast('Please select a valid image file (PNG, JPG, SVG, WebP).');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = async function() {
+          const maxDim = 512;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const pngDataUrl = canvas.toDataURL('image/png');
+          customBrandLogoDataUrl = pngDataUrl;
+          applyBrandLogoUI();
+
+          try {
+            if (db && currentUser) {
+              const brandRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'brand_identity');
+              await setDoc(brandRef, { logoDataUrl: pngDataUrl, updatedAt: Date.now() }, { merge: true });
+            }
+            showAdminToast('Custom Sierra Roots logo uploaded and applied across the website.');
+          } catch (err) {
+            console.error('Error saving custom brand logo:', err);
+            showAdminToast('Logo applied locally (cloud sync unavailable).');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.resetBrandLogoToDefault = async function() {
+      customBrandLogoDataUrl = '';
+      applyBrandLogoUI();
+      try {
+        if (db && currentUser) {
+          const brandRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'brand_identity');
+          await setDoc(brandRef, { logoDataUrl: '', updatedAt: Date.now() }, { merge: true });
+        }
+        showAdminToast('Restored default Sierra Roots Mountain & Roots emblem.');
+      } catch (err) {
+        console.error('Error resetting brand logo:', err);
+      }
+    };
+
+    // ==================== EMAIL NOTIFICATION SETTINGS & HELPERS ====================
+    function syncEmailSettingsUI() {
+      const emailInput = document.getElementById('adminNotifyEmail');
+      const methodSelect = document.getElementById('adminEmailMethod');
+      const webhookInput = document.getElementById('adminCustomWebhookUrl');
+      const statusBadge = document.getElementById('emailConfigStatusBadge');
+
+      if (emailInput) emailInput.value = emailNotificationSettings.destinationEmail || '';
+      if (methodSelect) methodSelect.value = emailNotificationSettings.deliveryMethod || 'formsubmit';
+      if (webhookInput) webhookInput.value = emailNotificationSettings.customWebhookUrl || '';
+
+      toggleWebhookUrlField();
+
+      if (statusBadge) {
+        if (emailNotificationSettings.destinationEmail) {
+          statusBadge.textContent = `Forwarding to ${emailNotificationSettings.destinationEmail}`;
+          statusBadge.className = 'self-start lg:self-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200';
+        } else {
+          statusBadge.textContent = 'Email Not Configured';
+          statusBadge.className = 'self-start lg:self-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200';
+        }
+      }
+    }
+
+    window.toggleWebhookUrlField = function() {
+      const methodSelect = document.getElementById('adminEmailMethod');
+      const webhookRow = document.getElementById('customWebhookRow');
+      if (!methodSelect || !webhookRow) return;
+      if (methodSelect.value === 'webhook') {
+        webhookRow.classList.remove('hidden');
+      } else {
+        webhookRow.classList.add('hidden');
+      }
+    };
+
+    window.handleSaveEmailSettings = async function(event) {
+      event.preventDefault();
+      const destEmail = document.getElementById('adminNotifyEmail').value.trim();
+      const deliveryMethod = document.getElementById('adminEmailMethod').value;
+      const customWebhookUrl = document.getElementById('adminCustomWebhookUrl').value.trim();
+
+      emailNotificationSettings = {
+        destinationEmail: destEmail,
+        deliveryMethod,
+        customWebhookUrl
+      };
+      syncEmailSettingsUI();
+      renderAdminQuotesList();
+
+      try {
+        if (db && currentUser) {
+          const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'email_notifications');
+          await setDoc(settingsRef, { ...emailNotificationSettings, updatedAt: Date.now() }, { merge: true });
+        }
+        showEmailDiagnostic(
+          'success',
+          `Notification Settings Saved (${destEmail})`,
+          'Incoming quote inquiries will now automatically forward to this email address. Click "Send Test Email" to verify delivery.'
+        );
+        showAdminToast(`Saved email notifications for ${destEmail}.`);
+      } catch (err) {
+        console.error('Error saving email settings:', err);
+        showAdminToast('Settings saved for this session.');
+      }
+    };
+
+    function buildQuoteMailtoHref(inquiry, recipientEmail) {
+      const to = (recipientEmail || emailNotificationSettings.destinationEmail || '').trim();
+      const subject = encodeURIComponent(`Sierra Roots Quote Request — ${inquiry.fullName} (${inquiry.projectType})`);
+      const bodyLines = [
+        `NEW SIERRA ROOTS WOODWORKS QUOTE INQUIRY`,
+        `----------------------------------------`,
+        `Client Name: ${inquiry.fullName}`,
+        `Role: ${inquiry.clientRole}`,
+        `Email: ${inquiry.email}`,
+        `Phone: ${inquiry.phone}`,
+        `Project Location: ${inquiry.projectCity}`,
+        `Project Type: ${inquiry.projectType}`,
+        `Room Scope: ${inquiry.rooms}`,
+        `Preferred Finish: ${inquiry.preferredFinish}`,
+        `Target Timeline: ${inquiry.timeline}`,
+        ``,
+        `Project & Blueprint Notes:`,
+        `${inquiry.projectNotes || 'None provided'}`
+      ];
+      const body = encodeURIComponent(bodyLines.join('\n'));
+      return `mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`;
+    }
+
+    function showEmailDiagnostic(type, title, message) {
+      const box = document.getElementById('emailDiagnosticBox');
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-amber-50', 'border-amber-200', 'text-amber-950', 'bg-red-50', 'border-red-200', 'text-red-950');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+      } else if (type === 'warning') {
+        box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-950');
+      } else {
+        box.classList.add('bg-red-50', 'border-red-200', 'text-red-950');
+      }
+      box.innerHTML = `<strong class="block font-bold mb-1">${title}</strong><span>${message}</span>`;
+    }
+
+    function submitViaHiddenIframeFallback(destEmail, payload) {
+      try {
+        let iframe = document.getElementById('sierra_mail_bridge_iframe');
+        if (!iframe) {
+          iframe = document.createElement('iframe');
+          iframe.id = 'sierra_mail_bridge_iframe';
+          iframe.name = 'sierra_mail_bridge_iframe';
+          iframe.style.display = 'none';
+          document.body.appendChild(iframe);
+        }
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = `https://formsubmit.co/${encodeURIComponent(destEmail)}`;
+        form.target = 'sierra_mail_bridge_iframe';
+        form.style.display = 'none';
+
+        Object.entries(payload).forEach(([key, val]) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = key;
+          input.value = String(val ?? '');
+          form.appendChild(input);
+        });
+
+        document.body.appendChild(form);
+        form.submit();
+        setTimeout(() => form.remove(), 3000);
+        return true;
+      } catch (e) {
+        console.warn('Hidden iframe fallback failed:', e);
+        return false;
+      }
+    }
+
+    async function dispatchQuoteEmail(inquiry) {
+      const destEmail = (emailNotificationSettings.destinationEmail || '').trim();
+      const method = emailNotificationSettings.deliveryMethod || 'formsubmit';
+      const customWebhook = (emailNotificationSettings.customWebhookUrl || '').trim();
+
+      if (!destEmail) {
+        return {
+          status: 'pending_setup',
+          recipient: '',
+          detail: 'Pending Email Setup — No destination email saved in Admin',
+          reason: 'No destination email address is saved under Admin → Quote Inquiries → Email Notification Settings.'
+        };
+      }
+
+      if (method === 'mailto') {
+        return {
+          status: 'mailto_ready',
+          recipient: destEmail,
+          detail: `Ready for Email App (${destEmail})`,
+          reason: 'Configured for direct Email App (mailto:) delivery.'
+        };
+      }
+
+      const subject = `New Sierra Roots Quote Request — ${inquiry.fullName} (${inquiry.projectType})`;
+      const payload = {
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: inquiry.email,
+        'Client Name': inquiry.fullName,
+        'Client Role': inquiry.clientRole,
+        'Client Email': inquiry.email,
+        'Client Phone': inquiry.phone,
+        'Project Location': inquiry.projectCity,
+        'Project Type': inquiry.projectType,
+        'Room Scope': inquiry.rooms,
+        'Preferred Finish / Style': inquiry.preferredFinish,
+        'Estimated Timeline': inquiry.timeline,
+        'Project & Blueprint Notes': inquiry.projectNotes || 'None provided',
+        'Destination Email': destEmail
+      };
+
+      const endpoint = (method === 'webhook' && customWebhook)
+        ? customWebhook
+        : `https://formsubmit.co/ajax/${encodeURIComponent(destEmail)}`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        let data = {};
+        try { data = await response.json(); } catch (_) {}
+
+        const rawMsg = String(data.message || '');
+        const needsActivation = /activate|confirm|verification/i.test(rawMsg);
+
+        if (response.ok && !needsActivation && data.success !== 'false') {
+          return {
+            status: 'sent',
+            recipient: destEmail,
+            detail: `Sent to ${destEmail}`,
+            reason: rawMsg || `Dispatched successfully to ${destEmail}.`,
+            sentAt: Date.now()
+          };
+        }
+
+        if (needsActivation) {
+          return {
+            status: 'activation_needed',
+            recipient: destEmail,
+            detail: `Check Inbox/Spam to Activate FormSubmit (${destEmail})`,
+            reason: rawMsg || `FormSubmit sent an activation link to ${destEmail}. Open that email (check Spam/Junk) and click "Activate Form" once.`
+          };
+        }
+
+        // Attempt hidden form POST bridge if AJAX endpoint returned an error
+        if (method === 'formsubmit' && submitViaHiddenIframeFallback(destEmail, payload)) {
+          return {
+            status: 'sent_bridge',
+            recipient: destEmail,
+            detail: `Submitted via Mail Bridge to ${destEmail}`,
+            reason: `Dispatched via form bridge to ${destEmail}. If this is your first submission, check Spam/Inbox for FormSubmit's one-time activation email.`
+          };
+        }
+
+        return {
+          status: 'retry_needed',
+          recipient: destEmail,
+          detail: `Delivery Blocked (HTTP ${response.status}) — Use Email App`,
+          reason: rawMsg || `Server responded with status ${response.status}.`
+        };
+      } catch (err) {
+        console.warn('Silent background email dispatch blocked, trying form bridge:', err);
+        if (method === 'formsubmit' && submitViaHiddenIframeFallback(destEmail, payload)) {
+          return {
+            status: 'sent_bridge',
+            recipient: destEmail,
+            detail: `Submitted via Mail Bridge to ${destEmail}`,
+            reason: `Browser blocked direct AJAX fetch, so the quote was automatically routed through the background form bridge to ${destEmail}. Check Inbox/Spam for FormSubmit activation if first time.`
+          };
+        }
+        return {
+          status: 'retry_needed',
+          recipient: destEmail,
+          detail: `Browser Blocked Auto-Send — Use Email App`,
+          reason: err?.message || 'Network or browser sandbox blocked background request.'
+        };
+      }
+    }
+
+    window.handleSendTestEmail = async function() {
+      const emailInput = document.getElementById('adminNotifyEmail').value.trim();
+      if (!emailInput) {
+        showAdminToast('Please enter a Destination Email Address first.');
+        return;
+      }
+      // Save current form values first
+      emailNotificationSettings.destinationEmail = emailInput;
+      emailNotificationSettings.deliveryMethod = document.getElementById('adminEmailMethod').value;
+      emailNotificationSettings.customWebhookUrl = document.getElementById('adminCustomWebhookUrl').value.trim();
+
+      const btn = document.getElementById('sendTestEmailBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending Test...';
+
+      const sampleTestInquiry = {
+        fullName: 'Test Client (Sierra Roots Verification)',
+        clientRole: 'Builder / GC',
+        email: emailInput,
+        phone: '(775) 356-3745',
+        projectCity: 'Reno / Lake Tahoe, NV',
+        projectType: 'New Construction',
+        rooms: 'Kitchen, Primary Bath, Office / Built-Ins',
+        preferredFinish: 'Rift Sawn White Oak',
+        timeline: '1 - 3 Months',
+        projectNotes: 'Automated test dispatch from your Sierra Roots Woodworks Admin Portal.'
+      };
+
+      const result = await dispatchQuoteEmail(sampleTestInquiry);
+      btn.disabled = false;
+      btn.textContent = 'Send Test Email';
+
+      if (result.status === 'sent' || result.status === 'sent_bridge') {
+        showEmailDiagnostic(
+          'success',
+          `Test Dispatched to ${emailInput}`,
+          `${result.reason} Note: If you haven't received it within 60 seconds, check your Spam/Junk folder for an email from "FormSubmit" and click "Activate Form".`
+        );
+        showAdminToast(`Test email sent to ${emailInput}.`);
+      } else if (result.status === 'activation_needed') {
+        showEmailDiagnostic(
+          'warning',
+          `One-Time FormSubmit Activation Required for ${emailInput}`,
+          result.reason
+        );
+        showAdminToast(`Action required: Check ${emailInput} (and Spam) to activate FormSubmit.`);
+      } else if (result.status === 'mailto_ready') {
+        showEmailDiagnostic(
+          'success',
+          `Opening Default Email App for ${emailInput}`,
+          'Your delivery mode is set to Direct Email App Fallback (mailto:).'
+        );
+        window.location.href = buildQuoteMailtoHref(sampleTestInquiry, emailInput);
+      } else {
+        showEmailDiagnostic(
+          'error',
+          `Automatic Forwarding Blocked (${result.detail})`,
+          `${result.reason} Opening your computer/phone email app as an automatic fallback so no lead is missed.`
+        );
+        window.open(buildQuoteMailtoHref(sampleTestInquiry, emailInput), '_blank');
+      }
+    };
+
+    window.resendQuoteInquiryEmail = async function(quoteId) {
+      const inquiry = quoteInquiries.find(q => q.id === quoteId);
+      if (!inquiry) return;
+
+      if (!emailNotificationSettings.destinationEmail) {
+        showAdminToast('Enter and save your Destination Email Address above first.');
+        document.getElementById('adminNotifyEmail')?.focus();
+        return;
+      }
+
+      showAdminToast(`Forwarding quote from ${inquiry.fullName} to ${emailNotificationSettings.destinationEmail}...`);
+      const result = await dispatchQuoteEmail(inquiry);
+
+      const updateFields = {
+        emailStatus: result.status,
+        emailStatusDetail: result.detail,
+        emailReason: result.reason || '',
+        emailedTo: result.recipient,
+        lastEmailAttemptAt: Date.now()
+      };
+
+      try {
+        if (db && currentUser && !quoteId.startsWith('q-')) {
+          const qRef = doc(db, 'artifacts', appId, 'public', 'data', 'quote_inquiries', quoteId);
+          await updateDoc(qRef, updateFields);
+        } else {
+          Object.assign(inquiry, updateFields);
+          renderAdminQuotesList();
+        }
+      } catch (err) {
+        console.error('Error updating quote email status:', err);
+      }
+
+      if (result.status === 'sent' || result.status === 'sent_bridge') {
+        showEmailDiagnostic('success', `Forwarded Quote from ${inquiry.fullName}`, result.reason);
+        showAdminToast(`Quote inquiry forwarded to ${result.recipient}.`);
+      } else if (result.status === 'activation_needed') {
+        showEmailDiagnostic('warning', 'One-Time FormSubmit Activation Needed', result.reason);
+        showAdminToast(`Check ${result.recipient} (and Spam) to click the FormSubmit activation link.`);
+      } else {
+        showEmailDiagnostic('error', 'Auto-Forward Blocked — Opening Email App Fallback', result.reason);
+        window.open(buildQuoteMailtoHref(inquiry, emailNotificationSettings.destinationEmail), '_blank');
+      }
+    };
+
+    // ==================== IMAGE UPLOAD & CLIENT COMPRESSION ====================
+    window.handlePhotoDrop = function(event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('border-sierra-red', 'bg-sierra-stone');
+      const files = event.dataTransfer?.files;
+      if (files && files.length > 0) {
+        processImageFile(files[0]);
+      }
+    };
+
+    window.handlePhotoFileSelect = function(event) {
+      const file = event.target.files?.[0];
+      if (file) {
+        processImageFile(file);
+      }
+    };
+
+    // Resize & compress image on HTML5 Canvas so high-res jobsite photos save fast and fit cleanly in Firestore (<800KB)
+    function processImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showAdminToast('Please upload a valid image file (JPG, PNG, WebP).');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 1280;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          // Export optimized JPEG data URL
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          currentUploadedPhotoDataUrl = compressedDataUrl;
+          document.getElementById('projectImageUrl').value = '';
+          showPhotoPreview(compressedDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.handleImageUrlInput = function(url) {
+      const trimmed = url.trim();
+      if (trimmed) {
+        currentUploadedPhotoDataUrl = '';
+        showPhotoPreview(trimmed);
+      } else if (!currentUploadedPhotoDataUrl) {
+        hidePhotoPreview();
+      }
+    };
+
+    function showPhotoPreview(src) {
+      const wrapper = document.getElementById('photoPreviewWrapper');
+      const img = document.getElementById('photoPreviewImg');
+      const prompt = document.getElementById('photoUploadPrompt');
+      img.src = src;
+      wrapper.classList.remove('hidden');
+      prompt.classList.add('hidden');
+    }
+
+    function hidePhotoPreview() {
+      const wrapper = document.getElementById('photoPreviewWrapper');
+      const img = document.getElementById('photoPreviewImg');
+      const prompt = document.getElementById('photoUploadPrompt');
+      img.src = '';
+      wrapper.classList.add('hidden');
+      prompt.classList.remove('hidden');
+    }
+
+    window.clearProjectPhoto = function(event) {
+      if (event) event.stopPropagation();
+      currentUploadedPhotoDataUrl = '';
+      document.getElementById('projectPhotoFile').value = '';
+      document.getElementById('projectImageUrl').value = '';
+      hidePhotoPreview();
+    };
+
+    // ==================== RENDER PORTFOLIO (PUBLIC) ====================
+    function generateCabinetElevationSVG(project) {
+      const fill = project.cabinetFill || '#C7A579';
+      const stroke = project.cabinetStroke || '#8C6D46';
+      return `
+        <svg viewBox="0 0 360 210" class="w-full h-full max-h-52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="22" x2="340" y2="22" stroke="#FFFFFF" stroke-opacity="0.15" stroke-dasharray="3 3"/>
+          <line x1="20" y1="192" x2="340" y2="192" stroke="#FFFFFF" stroke-opacity="0.25"/>
+          <rect x="45" y="28" width="270" height="64" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <line x1="112" y1="28" x2="112" y2="92" stroke="${stroke}" stroke-width="1.5"/>
+          <line x1="180" y1="28" x2="180" y2="92" stroke="${stroke}" stroke-width="1.5"/>
+          <line x1="248" y1="28" x2="248" y2="92" stroke="${stroke}" stroke-width="1.5"/>
+          <rect x="52" y="34" width="53" height="52" stroke="${stroke}" stroke-width="1" stroke-opacity="0.65"/>
+          <rect x="119" y="34" width="54" height="52" stroke="${stroke}" stroke-width="1" stroke-opacity="0.65"/>
+          <rect x="187" y="34" width="54" height="52" stroke="${stroke}" stroke-width="1" stroke-opacity="0.65"/>
+          <rect x="255" y="34" width="53" height="52" stroke="${stroke}" stroke-width="1" stroke-opacity="0.65"/>
+          <rect x="38" y="122" width="284" height="7" rx="1" fill="#FFFFFF" stroke="#C8102E" stroke-width="1"/>
+          <rect x="45" y="129" width="270" height="63" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <line x1="115" y1="129" x2="115" y2="192" stroke="${stroke}" stroke-width="1.5"/>
+          <line x1="245" y1="129" x2="245" y2="192" stroke="${stroke}" stroke-width="1.5"/>
+          <line x1="45" y1="148" x2="115" y2="148" stroke="${stroke}" stroke-width="1.2"/>
+          <line x1="45" y1="170" x2="115" y2="170" stroke="${stroke}" stroke-width="1.2"/>
+          <line x1="245" y1="148" x2="315" y2="148" stroke="${stroke}" stroke-width="1.2"/>
+          <line x1="245" y1="170" x2="315" y2="170" stroke="${stroke}" stroke-width="1.2"/>
+          <line x1="180" y1="129" x2="180" y2="192" stroke="${stroke}" stroke-width="1.2"/>
+          <line x1="74" y1="138" x2="86" y2="138" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+          <line x1="74" y1="159" x2="86" y2="159" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+          <line x1="274" y1="138" x2="286" y2="138" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+          <line x1="274" y1="159" x2="286" y2="159" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function renderPortfolioFilters() {
+      const container = document.getElementById('portfolioFilters');
+      if (!container) return;
+      container.innerHTML = portfolioCategories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button onclick="setPortfolioCategory('${cat}')"
+            class="px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
+              isActive
+                ? 'bg-sierra-black text-white shadow-sm'
+                : 'bg-sierra-stone text-sierra-muted hover:text-sierra-black hover:bg-gray-200/70'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.setPortfolioCategory = function(category) {
+      activeCategory = category;
+      renderPortfolioFilters();
+      renderPortfolioGrid();
+    };
+
+    function renderPortfolioGrid() {
+      const grid = document.getElementById('portfolioGrid');
+      const countLabel = document.getElementById('portfolioCountLabel');
+      if (!grid) return;
+
+      const filtered = activeCategory === 'All Projects'
+        ? portfolioProjects
+        : portfolioProjects.filter(p => p.category === activeCategory);
+
+      if (countLabel) {
+        countLabel.textContent = `${filtered.length} Project${filtered.length === 1 ? '' : 's'}`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-sierra-stone rounded-2xl border border-sierra-border">
+            <p class="font-display font-bold text-lg text-sierra-black mb-2">No projects in this category yet</p>
+            <p class="text-sm text-sierra-muted">Select another filter or add a new project in the Admin Portfolio Manager.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(project => {
+        const hasPhoto = Boolean(project.imageUrl && project.imageUrl.trim());
+        const visualContent = hasPhoto
+          ? `<img src="${project.imageUrl}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+             <div style="display:none;" class="w-full h-full p-5 items-center justify-center">${generateCabinetElevationSVG(project)}</div>`
+          : `<div class="w-full h-full p-5 flex items-center justify-center">${generateCabinetElevationSVG(project)}</div>`;
+
+        return `
+          <article onclick="openProjectModal('${project.id}')"
+            class="group cursor-pointer rounded-2xl border border-sierra-border bg-white overflow-hidden shadow-sm hover:shadow-md hover:border-sierra-black transition-all flex flex-col justify-between">
+            <div>
+              <!-- Photo or Architectural Plate Preview -->
+              <div class="h-60 relative overflow-hidden flex items-center justify-center" style="background-color: ${project.accentBg || '#232321'};">
+                ${visualContent}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                <div class="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded bg-black/75 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+                    ${project.category}
+                  </span>
+                  ${project.featured ? `<span class="px-2 py-1 rounded bg-sierra-red text-white text-[10px] font-bold uppercase tracking-wider">Featured</span>` : ''}
+                </div>
+                <span class="absolute bottom-3 right-3.5 px-2.5 py-1 rounded bg-black/65 text-[10px] font-mono text-white uppercase backdrop-blur-sm">
+                  View Specs &rarr;
+                </span>
+              </div>
+
+              <!-- Card Copy -->
+              <div class="p-6">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-sierra-red mb-1">
+                  ${project.location}
+                </p>
+                <h3 class="font-display font-bold text-lg text-sierra-black group-hover:text-sierra-red transition-colors mb-2">
+                  ${project.title}
+                </h3>
+                <p class="text-xs text-sierra-muted line-clamp-2 leading-relaxed">
+                  ${project.description}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-sierra-stone border-t border-sierra-border flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-sierra-black truncate max-w-[72%]">${(project.finish || '').split('—')[0]}</span>
+              <span class="font-bold uppercase tracking-wider text-sierra-red">Specs +</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== PROJECT MODAL LOGIC ====================
+    window.openProjectModal = function(projectId) {
+      const project = portfolioProjects.find(p => p.id === projectId);
+      if (!project) return;
+      selectedModalProject = project;
+
+      const visualContainer = document.getElementById('modalVisualContainer');
+      const renderBox = document.getElementById('modalSvgRender');
+      visualContainer.style.backgroundColor = project.accentBg || '#232321';
+
+      if (project.imageUrl && project.imageUrl.trim()) {
+        renderBox.innerHTML = `<img src="${project.imageUrl}" alt="${project.title}" class="w-full h-full object-cover" />`;
+      } else {
+        renderBox.innerHTML = `<div class="p-6 w-full h-full flex items-center justify-center">${generateCabinetElevationSVG(project)}</div>`;
+      }
+
+      document.getElementById('modalCategoryTag').textContent = project.category;
+      document.getElementById('modalProjectTitle').textContent = project.title;
+      document.getElementById('modalLocation').textContent = project.location;
+      document.getElementById('modalDescription').textContent = project.description;
+      document.getElementById('modalDoorSpec').textContent = project.doorStyle || 'Custom Architectural Spec';
+      document.getElementById('modalFinishSpec').textContent = project.finish || 'Custom Finish';
+      document.getElementById('modalCounterSpec').textContent = project.countertops || 'Client Selected Stone / Quartz';
+      document.getElementById('modalHardwareSpec').textContent = project.hardware || 'Blum Soft-Close Undermount Glides & Hinges';
+
+      document.getElementById('projectModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeProjectModal = function() {
+      document.getElementById('projectModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.requestSimilarProject = function() {
+      const proj = selectedModalProject;
+      closeProjectModal();
+      navigateTo('quote');
+      if (proj) {
+        const notesEl = document.getElementById('projectNotes');
+        notesEl.value = `Interested in a specification similar to "${proj.title}" (${proj.doorStyle}, ${proj.finish}).`;
+      }
+    };
+
+    document.getElementById('projectModal').addEventListener('click', function(e) {
+      if (e.target === this) closeProjectModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !document.getElementById('projectModal').classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // ==================== ADMIN PORTAL LOGIC ====================
+    window.handleAdminLogin = function(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPasscodeInput').value.trim();
+      const errorEl = document.getElementById('adminLoginError');
+      if (input === '0093386' || input.toLowerCase() === 'sierraroots' || input === '575') {
+        errorEl.classList.add('hidden');
+        unlockAdminPortal();
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    };
+
+    window.unlockAdminPortal = function() {
+      isAdminUnlocked = true;
+      document.getElementById('adminAuthGate').classList.add('hidden');
+      document.getElementById('adminDashboard').classList.remove('hidden');
+      document.getElementById('adminHeaderControls').classList.remove('hidden');
+      document.getElementById('portfolioAdminQuickBtn')?.classList.remove('hidden');
+      renderAdminProjectsList();
+      renderAdminQuotesList();
+    };
+
+    window.lockAdminPortal = function() {
+      isAdminUnlocked = false;
+      document.getElementById('adminPasscodeInput').value = '';
+      document.getElementById('adminAuthGate').classList.remove('hidden');
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('adminHeaderControls').classList.add('hidden');
+      document.getElementById('portfolioAdminQuickBtn')?.classList.add('hidden');
+    };
+
+    window.switchAdminTab = function(tab) {
+      const projTab = document.getElementById('adminTabProjects');
+      const quoteTab = document.getElementById('adminTabQuotes');
+      const brandTab = document.getElementById('adminTabBranding');
+      const btnProj = document.getElementById('tabBtnProjects');
+      const btnQuote = document.getElementById('tabBtnQuotes');
+      const btnBrand = document.getElementById('tabBtnBranding');
+
+      const activeCls = 'px-5 py-2.5 rounded-lg bg-sierra-black text-white text-xs font-bold uppercase tracking-wider transition-colors';
+      const inactiveCls = 'px-5 py-2.5 rounded-lg bg-sierra-stone text-sierra-muted hover:text-sierra-black text-xs font-bold uppercase tracking-wider transition-colors';
+
+      projTab.classList.add('hidden');
+      quoteTab.classList.add('hidden');
+      brandTab.classList.add('hidden');
+      btnProj.className = inactiveCls;
+      btnQuote.className = inactiveCls;
+      btnBrand.className = inactiveCls;
+
+      if (tab === 'projects') {
+        projTab.classList.remove('hidden');
+        btnProj.className = activeCls;
+      } else if (tab === 'quotes') {
+        quoteTab.classList.remove('hidden');
+        btnQuote.className = activeCls;
+      } else if (tab === 'branding') {
+        brandTab.classList.remove('hidden');
+        btnBrand.className = activeCls;
+      }
+    };
+
+    function showAdminToast(message) {
+      const toast = document.getElementById('adminToast');
+      const msg = document.getElementById('adminToastMsg');
+      if (!toast || !msg) return;
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+
+    window.handleSaveProject = async function(event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById('saveProjectSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving to Portfolio...';
+
+      const editId = document.getElementById('editProjectId').value.trim();
+      const urlInput = document.getElementById('projectImageUrl').value.trim();
+      const finalImageUrl = currentUploadedPhotoDataUrl || urlInput || '';
+
+      const projectPayload = {
+        title: document.getElementById('projTitle').value.trim(),
+        location: document.getElementById('projLocation').value.trim(),
+        category: document.getElementById('projCategory').value,
+        featured: document.getElementById('projFeatured').checked,
+        doorStyle: document.getElementById('projDoorStyle').value.trim(),
+        finish: document.getElementById('projFinish').value.trim(),
+        countertops: document.getElementById('projCountertops').value.trim() || 'Client Selected Quartz / Stone',
+        hardware: document.getElementById('projHardware').value.trim() || 'Blum Soft-Close Undermount Glides & Concealed Hinges',
+        description: document.getElementById('projDescription').value.trim(),
+        imageUrl: finalImageUrl,
+        accentBg: '#232321',
+        cabinetFill: '#C7A579',
+        cabinetStroke: '#8C6D46',
+        updatedAt: Date.now()
+      };
+
+      try {
+        if (db && currentUser) {
+          if (editId) {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_projects', editId);
+            await updateDoc(docRef, projectPayload);
+            showAdminToast(`Updated "${projectPayload.title}" in live portfolio.`);
+          } else {
+            const newId = 'proj-' + Date.now();
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_projects', newId);
+            await setDoc(docRef, {
+              ...projectPayload,
+              sortOrder: 0,
+              createdAt: Date.now()
+            });
+            showAdminToast(`Published "${projectPayload.title}" to live portfolio!`);
+          }
+        } else {
+          // Local session fallback
+          if (editId) {
+            const idx = portfolioProjects.findIndex(p => p.id === editId);
+            if (idx !== -1) portfolioProjects[idx] = { ...portfolioProjects[idx], ...projectPayload };
+          } else {
+            portfolioProjects.unshift({ id: 'proj-' + Date.now(), ...projectPayload, sortOrder: 0, createdAt: Date.now() });
+          }
+          renderAllViews();
+          showAdminToast(`Saved "${projectPayload.title}" to portfolio.`);
+        }
+        resetAdminProjectForm();
+      } catch (err) {
+        console.error('Error saving project:', err);
+        showAdminToast('Error saving project. Please try a smaller image or check connection.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Publish to Live Portfolio';
+      }
+    };
+
+    window.editPortfolioProject = function(projectId) {
+      const proj = portfolioProjects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      document.getElementById('editProjectId').value = proj.id;
+      document.getElementById('projTitle').value = proj.title || '';
+      document.getElementById('projLocation').value = proj.location || '';
+      document.getElementById('projCategory').value = proj.category || 'Kitchens';
+      document.getElementById('projFeatured').checked = Boolean(proj.featured);
+      document.getElementById('projDoorStyle').value = proj.doorStyle || '';
+      document.getElementById('projFinish').value = proj.finish || '';
+      document.getElementById('projCountertops').value = proj.countertops || '';
+      document.getElementById('projHardware').value = proj.hardware || '';
+      document.getElementById('projDescription').value = proj.description || '';
+
+      currentUploadedPhotoDataUrl = '';
+      if (proj.imageUrl && proj.imageUrl.startsWith('data:image')) {
+        currentUploadedPhotoDataUrl = proj.imageUrl;
+        document.getElementById('projectImageUrl').value = '';
+        showPhotoPreview(proj.imageUrl);
+      } else if (proj.imageUrl) {
+        document.getElementById('projectImageUrl').value = proj.imageUrl;
+        showPhotoPreview(proj.imageUrl);
+      } else {
+        document.getElementById('projectImageUrl').value = '';
+        hidePhotoPreview();
+      }
+
+      document.getElementById('projectFormBadge').textContent = 'Editing Existing Project';
+      document.getElementById('projectFormHeading').textContent = 'Edit Project & Photo';
+      document.getElementById('saveProjectSubmitBtn').textContent = 'Save Changes';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      document.getElementById('adminProjectForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.resetAdminProjectForm = function() {
+      document.getElementById('adminProjectForm').reset();
+      document.getElementById('editProjectId').value = '';
+      clearProjectPhoto();
+      document.getElementById('projectFormBadge').textContent = 'New Project';
+      document.getElementById('projectFormHeading').textContent = 'Add Project & Photo';
+      document.getElementById('saveProjectSubmitBtn').textContent = 'Publish to Live Portfolio';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    };
+
+    window.toggleProjectFeatured = async function(projectId) {
+      const proj = portfolioProjects.find(p => p.id === projectId);
+      if (!proj) return;
+      const nextFeatured = !proj.featured;
+      try {
+        if (db && currentUser) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_projects', projectId);
+          await updateDoc(docRef, { featured: nextFeatured });
+        } else {
+          proj.featured = nextFeatured;
+          renderAllViews();
+        }
+        showAdminToast(nextFeatured ? `Featured "${proj.title}" at top of gallery.` : `Unfeatured "${proj.title}".`);
+      } catch (err) {
+        console.error('Error toggling featured:', err);
+      }
+    };
+
+    window.deletePortfolioProject = async function(projectId) {
+      const proj = portfolioProjects.find(p => p.id === projectId);
+      if (!proj) return;
+      try {
+        if (db && currentUser) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_projects', projectId));
+        } else {
+          portfolioProjects = portfolioProjects.filter(p => p.id !== projectId);
+          renderAllViews();
+        }
+        if (document.getElementById('editProjectId').value === projectId) {
+          resetAdminProjectForm();
+        }
+        showAdminToast(`Removed "${proj.title}" from portfolio.`);
+      } catch (err) {
+        console.error('Error deleting project:', err);
+      }
+    };
+
+    function renderAdminProjectsList() {
+      const listEl = document.getElementById('adminProjectsList');
+      const countEl = document.getElementById('adminProjectCount');
+      if (countEl) countEl.textContent = portfolioProjects.length;
+      if (!listEl) return;
+
+      if (portfolioProjects.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 rounded-2xl bg-sierra-stone border border-sierra-border text-center">
+            <p class="text-sm font-bold text-sierra-black mb-1">No projects published yet</p>
+            <p class="text-xs text-sierra-muted">Use the form on the left to upload your first jobsite photo and specs.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = portfolioProjects.map(proj => {
+        const hasPhoto = Boolean(proj.imageUrl && proj.imageUrl.trim());
+        const thumbHtml = hasPhoto
+          ? `<img src="${proj.imageUrl}" alt="${proj.title}" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full flex items-center justify-center bg-sierra-charcoal text-[10px] font-mono text-gray-300 text-center p-1">CAD SPEC</div>`;
+
+        return `
+          <div class="bg-white rounded-xl border border-sierra-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm hover:border-sierra-black transition-colors">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="w-20 h-16 rounded-lg overflow-hidden shrink-0 border border-sierra-border bg-sierra-stone">
+                ${thumbHtml}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sierra-stone text-sierra-black">
+                    ${proj.category}
+                  </span>
+                  ${proj.featured ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sierra-red text-white">Featured</span>` : ''}
+                  <span class="text-[11px] text-sierra-muted">${proj.location}</span>
+                </div>
+                <h3 class="font-display font-bold text-base text-sierra-black truncate mt-1">
+                  ${proj.title}
+                </h3>
+                <p class="text-xs text-sierra-muted truncate">${proj.finish}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button type="button" onclick="toggleProjectFeatured('${proj.id}')" title="Toggle Featured Priority"
+                class="px-3 py-2 rounded-lg border border-sierra-border text-[11px] font-bold uppercase tracking-wider ${proj.featured ? 'bg-sierra-black text-white' : 'text-sierra-muted hover:text-sierra-black'} transition-colors">
+                ${proj.featured ? 'Featured' : 'Feature'}
+              </button>
+              <button type="button" onclick="editPortfolioProject('${proj.id}')"
+                class="px-3 py-2 rounded-lg bg-sierra-stone hover:bg-sierra-black hover:text-white text-sierra-black text-[11px] font-bold uppercase tracking-wider transition-colors">
+                Edit
+              </button>
+              <button type="button" onclick="deletePortfolioProject('${proj.id}')"
+                class="px-3 py-2 rounded-lg border border-red-200 hover:bg-sierra-red hover:text-white hover:border-sierra-red text-sierra-red text-[11px] font-bold uppercase tracking-wider transition-colors">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAdminQuotesList() {
+      const listEl = document.getElementById('adminQuotesList');
+      const countEl = document.getElementById('adminQuoteCount');
+      if (countEl) countEl.textContent = quoteInquiries.length;
+      if (!listEl) return;
+
+      if (quoteInquiries.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full p-10 rounded-2xl bg-sierra-stone border border-sierra-border text-center">
+            <p class="font-display font-bold text-base text-sierra-black mb-1">No quote requests logged yet</p>
+            <p class="text-xs text-sierra-muted">Submissions from the public "Request a Quote" page will appear here automatically.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = quoteInquiries.map(q => {
+        const dateStr = q.createdAt ? new Date(q.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent';
+        const status = q.emailStatus || (emailNotificationSettings.destinationEmail ? 'retry_needed' : 'pending_setup');
+        const targetEmail = q.emailedTo || emailNotificationSettings.destinationEmail || '';
+
+        let statusBadgeHtml = '';
+        if (status === 'sent' || status === 'sent_bridge') {
+          statusBadgeHtml = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 text-[10px] font-bold">${q.emailStatusDetail || `Emailed to ${targetEmail}`}</span>`;
+        } else if (status === 'activation_needed') {
+          statusBadgeHtml = `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold">Activate FormSubmit in Inbox/Spam</span>`;
+        } else if (status === 'pending_setup') {
+          statusBadgeHtml = `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold">Pending Email Setup</span>`;
+        } else {
+          statusBadgeHtml = `<span class="px-2.5 py-1 rounded-full bg-red-100 text-sierra-red border border-red-200 text-[10px] font-bold">${q.emailStatusDetail || 'Not Emailed — Click to Send'}</span>`;
+        }
+
+        const mailtoHref = buildQuoteMailtoHref(q, targetEmail);
+
+        return `
+          <div class="bg-white rounded-2xl border border-sierra-border p-6 shadow-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2 border-b border-sierra-border pb-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-sierra-red">${q.clientRole} &bull; ${q.projectType}</span>
+                  <h3 class="font-display font-bold text-lg text-sierra-black">${q.fullName}</h3>
+                  <p class="text-xs text-sierra-muted">${q.projectCity} &bull; ${dateStr}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded bg-sierra-stone text-[11px] font-bold text-sierra-black shrink-0">
+                  ${q.timeline}
+                </span>
+              </div>
+              <div class="text-xs space-y-1.5 text-sierra-muted">
+                <p><strong class="text-sierra-black">Contact:</strong> <a href="mailto:${q.email}" class="underline">${q.email}</a> &bull; <a href="tel:${q.phone}" class="underline">${q.phone}</a></p>
+                <p><strong class="text-sierra-black">Rooms:</strong> ${q.rooms}</p>
+                <p><strong class="text-sierra-black">Finish:</strong> ${q.preferredFinish}</p>
+                ${q.projectNotes ? `<p class="p-3 rounded-lg bg-sierra-stone text-sierra-black mt-2">${q.projectNotes}</p>` : ''}
+              </div>
+            </div>
+
+            <!-- Email Forwarding Status & Manual Resend Footer -->
+            <div class="pt-3 border-t border-sierra-border flex flex-wrap items-center justify-between gap-2">
+              ${statusBadgeHtml}
+              <div class="flex items-center gap-2">
+                <a href="${mailtoHref}" class="px-3 py-1.5 rounded-lg border border-sierra-border hover:border-sierra-black text-sierra-black text-[11px] font-bold uppercase tracking-wider transition-colors">
+                  Email App
+                </a>
+                <button type="button" onclick="resendQuoteInquiryEmail('${q.id}')" class="px-3 py-1.5 rounded-lg bg-sierra-black hover:bg-sierra-red text-white text-[11px] font-bold uppercase tracking-wider transition-colors">
+                  ${status === 'sent' ? 'Resend Email' : 'Forward Now'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== QUOTE FORM SUBMISSION ====================
+    window.handleQuoteSubmit = async function(event) {
+      event.preventDefault();
+      const form = event.target;
+      const submitBtn = document.getElementById('quoteSubmitBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting & Forwarding Inquiry...';
+      }
+
+      const formData = new FormData(form);
+      const selectedRooms = formData.getAll('rooms');
+      const inquiryData = {
+        clientRole: formData.get('clientRole'),
+        fullName: formData.get('fullName'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        projectCity: formData.get('projectCity'),
+        projectType: formData.get('projectType'),
+        rooms: selectedRooms.length > 0 ? selectedRooms.join(', ') : 'General Cabinetry Scope',
+        preferredFinish: formData.get('preferredFinish'),
+        timeline: formData.get('timeline'),
+        projectNotes: formData.get('projectNotes'),
+        createdAt: Date.now()
+      };
+
+      // Dispatch email notification to configured owner email
+      const emailResult = await dispatchQuoteEmail(inquiryData);
+      inquiryData.emailStatus = emailResult.status;
+      inquiryData.emailStatusDetail = emailResult.detail;
+      inquiryData.emailReason = emailResult.reason || '';
+      inquiryData.emailedTo = emailResult.recipient;
+
+      try {
+        if (db && currentUser) {
+          const quotesCol = collection(db, 'artifacts', appId, 'public', 'data', 'quote_inquiries');
+          await addDoc(quotesCol, inquiryData);
+        } else {
+          quoteInquiries.unshift({ id: 'q-' + Date.now(), ...inquiryData });
+          renderAdminQuotesList();
+        }
+      } catch (err) {
+        console.error('Error saving quote inquiry:', err);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Quote Inquiry';
+        }
+      }
+
+      document.getElementById('confirmName').textContent = inquiryData.fullName;
+      document.getElementById('confirmEmail').textContent = inquiryData.email;
+      document.getElementById('confirmRoleType').textContent = `${inquiryData.clientRole} — ${inquiryData.projectType}`;
+      document.getElementById('confirmCity').textContent = inquiryData.projectCity;
+      document.getElementById('confirmRooms').textContent = inquiryData.rooms;
+      document.getElementById('confirmFinish').textContent = inquiryData.preferredFinish;
+
+      // Provide direct mailto backup / attachment button on confirmation screen & auto-trigger if needed
+      const mailtoBox = document.getElementById('confirmMailtoBox');
+      const mailtoLink = document.getElementById('confirmMailtoLink');
+      const mailtoHeading = document.getElementById('confirmMailtoHeading');
+      const mailtoSubtext = document.getElementById('confirmMailtoSubtext');
+      const generatedMailto = buildQuoteMailtoHref(inquiryData, emailNotificationSettings.destinationEmail);
+
+      if (mailtoBox && mailtoLink) {
+        mailtoLink.href = generatedMailto;
+        mailtoBox.classList.remove('hidden');
+
+        if (emailResult.status === 'mailto_ready' || emailResult.status === 'retry_needed') {
+          if (mailtoHeading) mailtoHeading.textContent = 'Complete Direct Email Delivery';
+          if (mailtoSubtext) mailtoSubtext.textContent = 'Click "Send via Email App" to dispatch your quote summary and attach any architectural PDF plans.';
+          mailtoBox.className = 'mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          // Automatically open pre-filled email app fallback so no lead is missed
+          setTimeout(() => {
+            window.location.href = generatedMailto;
+          }, 450);
+        } else {
+          if (mailtoHeading) mailtoHeading.textContent = 'Have architectural PDF plans to attach?';
+          if (mailtoSubtext) mailtoSubtext.textContent = 'Send a direct copy with attachments to our Reno estimating inbox.';
+          mailtoBox.className = 'mb-6 p-4 rounded-xl bg-sierra-stone/70 border border-sierra-border flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        }
+      }
+
+      document.getElementById('quoteFormContainer').classList.add('hidden');
+      document.getElementById('quoteConfirmation').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.resetQuoteForm = function() {
+      document.getElementById('quoteForm').reset();
+      document.getElementById('quoteConfirmation').classList.add('hidden');
+      document.getElementById('quoteFormContainer').classList.remove('hidden');
+    };
+
+    // ==================== MULTI-VIEW NAVIGATION ====================
+    const validPages = ['home', 'portfolio', 'about', 'quote', 'admin'];
+
+    window.navigateTo = function(page, filterCategory = null) {
+      if (!validPages.includes(page)) page = 'home';
+
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.add('hidden');
+      });
+
+      const targetSection = document.getElementById(`view-${page}`);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === page;
+        btn.className = isMatch
+          ? 'nav-link px-3.5 py-2 rounded-md text-sm font-bold text-sierra-red bg-sierra-stone transition-colors'
+          : 'nav-link px-3.5 py-2 rounded-md text-sm font-medium text-sierra-muted hover:text-sierra-black hover:bg-sierra-stone/60 transition-colors';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === page;
+        btn.className = isMatch
+          ? 'mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-sm font-bold bg-sierra-stone text-sierra-red'
+          : 'mobile-nav-link block w-full text-left px-4 py-3 rounded-lg text-sm font-semibold text-sierra-black hover:bg-sierra-stone';
+      });
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!mobileMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+
+      if (page === 'portfolio' && filterCategory) {
+        setPortfolioCategory(filterCategory);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleMobileMenu = function() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    };
+
+    function renderAllViews() {
+      renderPortfolioFilters();
+      renderPortfolioGrid();
+      renderAdminProjectsList();
+      renderAdminQuotesList();
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllViews();
+      initFirebaseBackend();
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (validPages.includes(initialHash)) {
+        navigateTo(initialHash);
+      } else {
+        navigateTo('home');
+      }
+    });
+  </script>
+</body>
+</html>
